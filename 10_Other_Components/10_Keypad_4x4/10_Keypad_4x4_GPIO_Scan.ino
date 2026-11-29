@@ -65,8 +65,8 @@ char scanKeyPad() {
           if (millis() - lastKeyPressTime > HOLD_TIME) {
             if (keyState == PRESSED) {
               keyState = HOLD;
-              return lastKeyPress;
-              //return NO_KEY;
+              //return lastKeyPress;
+              return NO_KEY;
             }
           }
         }
@@ -78,8 +78,8 @@ char scanKeyPad() {
   // No key press
   if ((keyState == PRESSED) || (keyState == HOLD)) {
     keyState = RELEASED;
-    return lastKeyPress;
-    //return NO_KEY;
+    //return lastKeyPress;
+    return NO_KEY;
   }
   keyState = IDLE;
   lastKeyPress = NO_KEY;
@@ -101,6 +101,7 @@ void setup() {
 }
 
 void loop() {
+  static KeyState lastKeyState = IDLE;
 
   // Read keypad
 
@@ -110,10 +111,10 @@ void loop() {
   if (key != NO_KEY) {
     Serial.print("Key pressed: ");
     Serial.println(key);
+  }
 
-
+  if (lastKeyState != keyState) {
     switch (keyState) {
-
       case PRESSED:
         Serial.print("[STATE] Key PRESSED: ");
         Serial.println(lastKeyPress);
@@ -131,12 +132,14 @@ void loop() {
       case IDLE:
         break;
     }
-    /*
+    lastKeyState = keyState;
+  }
+
+  /*
       // Wait for key release
       while (scanKeyPad() != NO_KEY) {
         delay(10);
       }
       delay(30);
 */
-  }
 }
