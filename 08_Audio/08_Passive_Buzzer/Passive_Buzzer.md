@@ -1,4 +1,4 @@
-# ESP32 Passive Buzzer – Construction, Physics, Hardware Interface and Software Control
+# Passive Buzzer – Construction, Physics, Hardware Interface and Software Control
 
 A passive buzzer is an electro-acoustic transducer that converts an electrical alternating signal into sound. Unlike an active buzzer, it does not contain an internal oscillator that automatically generates a fixed-frequency tone.
 
