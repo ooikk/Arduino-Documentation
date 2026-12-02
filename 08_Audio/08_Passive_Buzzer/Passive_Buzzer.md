@@ -184,17 +184,13 @@ Why is a resistor useful?
 
 A piezoelectric element behaves approximately like a capacitor. When the GPIO changes from LOW to HIGH, current flows briefly to charge the piezo capacitance.
 
-The approximate relationship is:
-
-$$
-I = C\frac{dV}{dt}
-$$
+The approximate relationship is: $$I = C\frac{dV}{dt}$$
 
 Where:
 
 - $I$ = charging current
 - $C$ = piezo capacitance
-- \(\frac{dV}{dt}\) = rate of voltage change
+- $\frac{dV}{dt}$ = rate of voltage change
 
 A series resistor limits the instantaneous charging current and reduces electrical stress on the GPIO.
 
