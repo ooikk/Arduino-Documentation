@@ -1088,7 +1088,7 @@ For your ESP32 Learning Lab, I recommend using this electromagnetic buzzer as th
 
 ---
 
-## Reference materials
+# Reference materials
 
 These are useful technical references for further study:
 
