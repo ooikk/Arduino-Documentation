@@ -910,7 +910,7 @@ Another example using 2N2222 diode.
 
 <img width="518" height="322" alt="image" src="https://github.com/user-attachments/assets/1294c939-1ea3-49ea-a42c-22812ec469f1" />
 
-For 16ohm buzzer, max current will be 5/(200 + 16) A = 23mA. Below the spec of 30mA.
+For 16Ω buzzer, max current will be 5/(200 + 16) A = 23mA. Below the spec of max 30mA.
 
 ### 4.2 Why do we need a flyback diode?
 
