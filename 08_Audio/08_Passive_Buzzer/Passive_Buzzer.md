@@ -184,7 +184,8 @@ Why is a resistor useful?
 
 A piezoelectric element behaves approximately like a capacitor. When the GPIO changes from LOW to HIGH, current flows briefly to charge the piezo capacitance.
 
-The approximate relationship is: $$I = C\frac{dV}{dt}$$
+The approximate relationship is: 
+$I = C\frac{dV}{dt}$
 
 Where:
 
