@@ -645,17 +645,9 @@ For example:
 
 The LEDC hardware continues generating the waveform while the CPU performs other tasks.
 
-## 7. Reference materials
 
-These are useful technical references for further study:
 
-- [Makeability Lab – ESP32 Playing Tones](https://makeabilitylab.github.io/physcomp/esp32/tone.html): Piezoelectric construction, physics and ESP32 implementation.
-- [UMass – Piezo Buzzer and Knock Sensor](https://make.cs.umass.edu/uc/piezo.html?): Resonance, electrical drive and practical circuits.
-- [Keyestudio – ESP32 Passive Buzzer Tutorial](https://docs.keyestudio.com/projects/KS5012/en/latest/docs/3-Arduino-Tutorial.html): Beginner-friendly hardware connection.
-- [Espressif – ESP-IDF Musical Buzzer Example](https://github.com/espressif/esp-idf/blob/master/examples/peripherals/rmt/musical_buzzer/README.md): Hardware-based sound generation using RMT.
-- [Arduino – `tone()` API documentation](https://docs.arduino.cc/language-reference/en/functions/advanced-io/tone/?queryID=57e1929e36675953b93f85bbc9403912): Standard Arduino tone API.
-
-## 8. About the specific Taobao buzzer you supplied
+## 7. About the specific Taobao buzzer you supplied
 
 I could not retrieve the technical specifications or internal construction of the exact Taobao listing (item 654699102634). Therefore, I would not assume it is a piezoelectric model based solely on its product title.
 
@@ -1094,3 +1086,16 @@ The most important distinction to teach is:
 
 For your ESP32 Learning Lab, I recommend using this electromagnetic buzzer as the practical example for teaching transistor drivers, inductive loads, flyback protection and LEDC frequency generation. It provides a more complete electronics learning exercise than a simple piezoelectric buzzer.
 
+---
+
+## Reference materials
+
+These are useful technical references for further study:
+
+- [Makeability Lab – ESP32 Playing Tones](https://makeabilitylab.github.io/physcomp/esp32/tone.html): Piezoelectric construction, physics and ESP32 implementation.
+- [UMass – Piezo Buzzer and Knock Sensor](https://make.cs.umass.edu/uc/piezo.html?): Resonance, electrical drive and practical circuits.
+- [Keyestudio – ESP32 Passive Buzzer Tutorial](https://docs.keyestudio.com/projects/KS5012/en/latest/docs/3-Arduino-Tutorial.html): Beginner-friendly hardware connection.
+- [Espressif – ESP-IDF Musical Buzzer Example](https://github.com/espressif/esp-idf/blob/master/examples/peripherals/rmt/musical_buzzer/README.md): Hardware-based sound generation using RMT.
+- [Arduino – `tone()` API documentation](https://docs.arduino.cc/language-reference/en/functions/advanced-io/tone/?queryID=57e1929e36675953b93f85bbc9403912): Standard Arduino tone API.
+- [Arduino (Active & Passive) Buzzer Code | Piezo Buzzer (Speaker)](https://deepbluembedded.com/arduino-active-passive-buzzer/)
+- [无源蜂鸣器12085阻抗16R 42R欧 交流3/5/9/12/V 12*8.5MM滴滴滴声](https://item.taobao.com/item.htm?abbucket=2&id=599544835727&mi_id=0000hEen7BfsWos-LhcqxykncMY_ClkkN7XI2hb3ucT3460&ns=1&priceTId=2140ced417958776312687530e0a2f&skuId=4849012791357&spm=a21n57.1.hoverItem.4&utparam=%7B%22aplus_abtest%22%3A%22b09eb3f72d01b6e73674dfc0a01f13ce%22%7D&xxc=qcpx)
