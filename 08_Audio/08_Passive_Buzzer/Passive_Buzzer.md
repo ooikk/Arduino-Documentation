@@ -269,7 +269,6 @@ $\displaystyle T = \frac{1}{f}$
 
 $\displaystyle T = \frac{1}{2000} = 500\ \mu s$
 
-$T = \frac{1}{2000} = 500\ \mu s$
 
 For a 50% duty cycle:
 
@@ -277,9 +276,10 @@ $T_{ON}=T_{OFF}=250\ \mu s$
 
 
 
-[How to Use NE555 Pulse Generator Module - Electropeak](https://images.openai.com/static-rsc-4/MCBb5qbq9Qf33GwXrK2Qba5ISGkD4D6tmwRXne6xK2pwB7NF59KMJ0YJNU0S5asAg7btn-fnMsQlYtcMw6NRTxN2sB4LQgKJnwLiTQ7_F0dIXo8BnJCEn2AzuUeJ5Hc_VfOGDWAsLkrAx6A-w4yPM0z1zvsmH1z8OD6o7OJSt_c?purpose=inline)
+<img width="50%" height="auto" alt="image" src="https://github.com/user-attachments/assets/fb483479-197a-4644-a54d-da41c2a10d13" />
 
-[electropeak.com](https://electropeak.com/learn/how-to-use-ne555-pulse-generator-module/?srsltid=AfmBOopzRpasaoxl0LNZX4GclkpumHBJj71I4vCPyWpry7ZDRKKrqVjo&utm_source=chatgpt.com)
+
+[electropeak.com](https://electropeak.com/learn/how-to-use-ne555-pulse-generator-module/?srsltid=AfmBOopzRpasaoxl0LNZX4GclkpumHBJj71I4vCPyWpry7ZDRKKrqVjo)
 
 Changing the frequency changes the pitch. Changing the duty cycle changes the waveform and can affect the acoustic output.
 
@@ -446,9 +446,7 @@ ledcAttach(15, 2000, 10);
 
 The resolution is 10 bits, giving:
 
-\[
-2^{10}=1024
-\]
+$2^{10}=1024$
 
 Possible duty values are 0–1023.
 
@@ -488,7 +486,7 @@ Releases the LEDC association with the GPIO.
 
 Useful when dynamically allocating LEDC resources.
 
-**Note:** These are the Arduino-ESP32 3.x pin-based APIs. Older 2.x tutorials use `ledcSetup()` and `ledcAttachPin()`, which were removed in 3.x. Do not mix the two API generations.
+>**Note:** These are the Arduino-ESP32 3.x pin-based APIs. Older 2.x tutorials use `ledcSetup()` and `ledcAttachPin()`, which were removed in 3.x. Do not mix the two API generations.
 
 ### 4.5 Method 3: Third-party Arduino libraries
 
@@ -602,4 +600,92 @@ For your ESP32-S3-WROOM-1-N16R8, there are several things to consider.
 | GPIO voltage | 3.3 V logic |
 | GPIO selection | Use an available output-capable GPIO |
 | Direct piezo connection | Suitable for small, verified piezo elements |
-| External supply | Use when required by buzzer
+| External supply | Use when required by buzzer specifications |
+| Ground | Common ground between ESP32 and external driver |
+| PWM generation | LEDC |
+| Frequency | Start around 2–3 kHz, then test |
+| Duty cycle | Start at 50% |
+| Software | Arduino-ESP32 3.3.12 |
+
+Three precautions:
+
+- Never connect a 5 V signal directly to an ESP32 GPIO.
+- Do not drive an unknown electromagnetic buzzer directly from the GPIO.
+- Do not assume that every passive buzzer is piezoelectric.
+
+### 6.1 An additional consideration: FreeRTOS
+
+Since you are also working with FreeRTOS, avoid implementing buzzer tones using repeated `digitalWrite()` and `delayMicroseconds()` inside a task.
+
+That approach occupies CPU time and introduces timing jitter.
+
+Instead:
+
+- Let LEDC generate the waveform.
+- Let a FreeRTOS task manage the sequence of notes.
+- Use task notifications or queues to request different sounds.
+
+For example:
+
+```text
+          Application
+               |
+               v
+        Buzzer Control Task
+               |
+               v
+        LEDC Configuration
+               |
+               v
+        ESP32-S3 GPIO
+               |
+               v
+          Passive Buzzer
+```
+
+The LEDC hardware continues generating the waveform while the CPU performs other tasks.
+
+## 7. Reference materials
+
+These are useful technical references for further study:
+
+- [Makeability Lab – ESP32 Playing Tones](https://makeabilitylab.github.io/physcomp/esp32/tone.html): Piezoelectric construction, physics and ESP32 implementation.
+- [UMass – Piezo Buzzer and Knock Sensor](https://make.cs.umass.edu/uc/piezo.html?): Resonance, electrical drive and practical circuits.
+- [Keyestudio – ESP32 Passive Buzzer Tutorial](https://docs.keyestudio.com/projects/KS5012/en/latest/docs/3-Arduino-Tutorial.html): Beginner-friendly hardware connection.
+- [Espressif – ESP-IDF Musical Buzzer Example](https://github.com/espressif/esp-idf/blob/master/examples/peripherals/rmt/musical_buzzer/README.md): Hardware-based sound generation using RMT.
+- [Arduino – `tone()` API documentation](https://docs.arduino.cc/language-reference/en/functions/advanced-io/tone/?queryID=57e1929e36675953b93f85bbc9403912): Standard Arduino tone API.
+
+## 8. About the specific Taobao buzzer you supplied
+
+I could not retrieve the technical specifications or internal construction of the exact Taobao listing (item 654699102634). Therefore, I would not assume it is a piezoelectric model based solely on its product title.
+
+To establish its actual electrical interface, I would need to see the product photograph or specification.
+
+### One important question
+
+Does your Taobao product look like either of these?
+
+<img width="60%" height="auto" alt="image" src="https://github.com/user-attachments/assets/dc33b92f-230c-417d-aeb9-e3724c732abe" />
+
+
+**A. Bare buzzer**
+
+Usually two terminals or wires.
+
+<img width="60%" height="auto" alt="image" src="https://github.com/user-attachments/assets/105f3553-acce-42f9-81b7-70d67beb8299" />
+
+
+**B. Buzzer module**
+
+Usually PCB with signal, VCC and GND.
+
+If you upload a screenshot of the Taobao product (particularly its circuit board, component markings and specifications), I can identify:
+
+- Whether it is piezoelectric or electromagnetic.
+- Its actual internal circuit and components.
+- Operating voltage and current requirements.
+- Whether it already includes a transistor driver.
+- Exact ESP32-S3 wiring diagram.
+- Appropriate GPIO and LEDC configuration.
+
+That will allow us to produce a technically accurate hardware and software lesson for your ESP32 Learning Lab rather than relying on generic buzzer assumptions.
