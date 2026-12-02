@@ -25,11 +25,14 @@ Both require an external oscillating signal, but their electrical characteristic
 
 ### 1.1 Piezoelectric passive buzzer
 
-[2-05 부저\(Buzzer\) 제어 - 로보틱스를 위한 아두이노 로봇 제어](https://images.openai.com/static-rsc-4/KxpYJ_pigBkMEglYnE6KoryZcL827svVWpCoSp0xylvf6vdXFSsx2_8zPceE9vl5gADbJpWXa9EpSK7wHPCK2lKF1TP0QmLfOcLOuua6wivc8dl0povdBHvs1K4rwGOduYPYVq9xUqXfMGOesz61AegbKXcw1BVXZyJza7dMAFA?purpose=inline)
+<img width="476" height="483" alt="image" src="https://github.com/user-attachments/assets/155fb27b-be90-4198-9396-7dbb0ccae04d" />
 
-[Interfacing Buzzer with Arduino - Hackster.io](https://images.openai.com/static-rsc-4/6r5DO5OLARiLJaRFV_8giIXqxmHJx7p4NOeVWMKn1K_MMphinXrFAfSBx8SM-BVv6efzLM2wRwBGpywHSYZQW48WeipdOOowav1P6XRxqw9bHII9dxPJ8rdaQhTbTN3ODhJBFqAepus4MU622M6I7eyEte6-efXELmdBjCCwXYs?purpose=inline)
 
-[Mechanism of sound | Basic Knowledge | Murata Manufacturing Co., Ltd.](https://images.openai.com/static-rsc-4/bjppQUO3EsTVDl4zXQrBsifGqGciY6yBmtc7z-Qd8sVj-Fz2MAiGlEs3yeTwTMbk34ycOPlWTH7tcG8H5cIa6k36zVwmDvEzWnfElQb7dY7EmWoCkoFJxetbsD3BxbqY7rNFcHNIKRjxKr9HZsdYhJOZbg9ftF1r2d9osOiYCKU?purpose=inline)
+<img width="50%" height="auto" alt="image" src="https://github.com/user-attachments/assets/fe402584-f5e0-40c4-93bf-8215b93a389e" />
+
+
+<img width="600" height="387" alt="image" src="https://github.com/user-attachments/assets/4485bc74-18e7-4131-afff-cc402f61f1c3" />
+
 
 The typical construction consists of:
 
@@ -46,11 +49,16 @@ The piezoelectric ceramic is normally bonded to a thin metal diaphragm. The comb
 
 ### 1.2 Electromagnetic passive buzzer
 
-[Types of Sound Components and Piezoelectric Sound Components | Basic Knowledge | Murata Manufacturing Co., Ltd.](https://images.openai.com/static-rsc-4/9as-vlG1fU0hg9cCXIaYlSyMddCc4GK4vE1bjkBPbhg-0AQFYDed68laG7JTGbokR393m-o0VqlkRKXOSKc6Cl1wD3gNoKH2Yfj1yGOMkOnYGRAyVoZwQiY4NaQ40s2dxk-nbI5elwzMdIft-yvPRLyM73IjVMR2Jodpk3TWLjo?purpose=inline)
+<img width="600" height="400" alt="image" src="https://github.com/user-attachments/assets/183dbb45-e67d-4ac5-bd22-e0276deea91a" />
 
-[Output Devices](https://images.openai.com/static-rsc-4/jav727RKT26vnLighYVZvUiSOxmmYL1Tzov67MZ8DLo4EH69QzyFUAFVk7m4PubV61kwdNG323belsDRqVzVM9ThZmTkgUCdd3rLElhghOJ7a2t-Ib-303rxRdnUL6bD1ztGaiNeNUZg4c5W72YT3894Dv9i3K6NpU9JbFSGFTY?purpose=inline)
 
-[What Is the Difference Between Piezo and Magnetic Buzzers - FBelec Electronic Components Manufacturer | FBelec](https://images.openai.com/static-rsc-4/zv3Sa3JKt1c4SpzxvyPNBCVlMVRft3iVgg-sXkD4DeMYFpSrcPNB7vCwizIcRosFI5IWhi0JFhCdqVSeZOoESgdWNJcy-u29fRjKSdNl5DFMQpe9DcVyv3y9G-r0Qx3e_U_yVjpFW_30B3mThYpPSybPdt66Zt81rDV6VsmZSJ0?purpose=inline)
+<img width="582" height="419" alt="image" src="https://github.com/user-attachments/assets/fc859741-cd25-4eb0-8d78-6ed21a6cbad9" />
+
+
+<img width="588" height="577" alt="image" src="https://github.com/user-attachments/assets/f5cfdde6-6fbd-48d1-a270-57f42892b5fb" />
+
+
+
 
 Its construction is different:
 
@@ -81,9 +89,10 @@ Certain crystalline materials have a special property:
 
 A buzzer uses the inverse piezoelectric effect.
 
-[Working Principles and Applications of Pressure Sensors - Utmel](https://images.openai.com/static-rsc-4/MXzjtKTK-cbmWiqwxwbHLIUA14mijP9WmJXREZYf24Rrm7s81ou8g7ASXwBhHEOZ9Tc83Y2ruN5vp8h3gGEato2_1H0UNVk0KCWpX7skp-Li7OTCwO6er0JH0dvY3VSNE-gYXx-RsyrhYnieQAG-XY5U92RqreaUGIqPJaipb40?purpose=inline)
+<img width="597" height="404" alt="image" src="https://github.com/user-attachments/assets/e8dbd6d6-7216-4479-8344-85d54cb8f046" />
 
-[utmel.com](https://www.utmel.com/blog/categories/sensors/working-principles-and-applications-of-pressure-sensors?utm_source=chatgpt.com)
+
+[utmel.com](https://www.utmel.com/blog/categories/sensors/working-principles-and-applications-of-pressure-sensors)
 
 When voltage is applied across the ceramic:
 
@@ -104,6 +113,9 @@ Consider three different electrical inputs.
 | A | Constant LOW | No changing electric field. No sustained vibration. |
 | B | Constant HIGH | The diaphragm initially deforms, possibly producing a click, but there is no continuous vibration. |
 | C | Alternating square wave | Continuous deformation and vibration produce a sustained sound. |
+
+<img width="527" height="521" alt="image" src="https://github.com/user-attachments/assets/dae383c7-6189-45c2-89fb-389b33afc0ac" />
+
 
 The frequency of the electrical signal determines the vibration frequency and therefore the pitch.
 
@@ -141,9 +153,10 @@ The electrical interface depends on whether you have a bare piezoelectric elemen
 
 ### 3.1 Direct GPIO connection – piezoelectric buzzer
 
-[How to build a home alarm system with ESP32 and PrivateEyePi | JemRF Documentation](https://images.openai.com/static-rsc-4/W_P6iH-1ywQztm_4uPLHv7_a0WMunr-rMPM70wk9A3aGhFDiXrL4kzNY6-3LG1YEOXnVNVbWKk9CN1ria3v2jcTTcoNnHhcDjBa1oxQUhjlDMOW-2IqKqFVp7utyOPsBb3hI6hDptr3zdWS2YkauUadwZ2HhjIMnTCVpuQpQm9w?purpose=inline)
+<img width="80%" height="auto" alt="image" src="https://github.com/user-attachments/assets/d4a33f1d-c4c6-4a0a-8f15-aecac8b3ae42" />
 
-[documents.jemrf.com](https://documents.jemrf.com/esp32-alarm-system.html?utm_source=chatgpt.com)
+
+[documents.jemrf.com](https://documents.jemrf.com/esp32-alarm-system.html)
 
 For a small piezoelectric buzzer, the basic circuit is:
 
@@ -173,15 +186,15 @@ A piezoelectric element behaves approximately like a capacitor. When the GPIO ch
 
 The approximate relationship is:
 
-\[
-I=C\frac{dV}{dt}
-\]
+$$
+I = C\frac{dV}{dt}
+$$
 
 Where:
 
-- \(I\) = charging current
-- \(C\) = piezo capacitance
-- \(dV/dt\) = rate of voltage change
+- $I$ = charging current
+- $C$ = piezo capacitance
+- \(\frac{dV}{dt}\) = rate of voltage change
 
 A series resistor limits the instantaneous charging current and reduces electrical stress on the GPIO.
 
