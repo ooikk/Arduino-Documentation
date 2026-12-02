@@ -896,6 +896,11 @@ Suitable components:
 
 The AO3400A is a logic-level MOSFET suitable for low-voltage GPIO control, subject to checking its gate-drive specifications.
 
+Another example using 2N2222 diode.
+
+<img width="60%" height="auto" alt="image" src="https://github.com/user-attachments/assets/4ff613d2-a0bc-494f-a1d4-1d7d03673ee5" />
+
+
 ### 4.2 Why do we need a flyback diode?
 
 This is particularly important for your electromagnetic buzzer.
