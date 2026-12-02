@@ -198,9 +198,10 @@ A series resistor limits the instantaneous charging current and reduces electric
 
 ### 3.2 Transistor driver – higher voltage or louder output
 
-[3.1 Beep — documentación de SunFounder ESP32 Starter Kit -](https://images.openai.com/static-rsc-4/rX1526ertCysERm_kl53zotH6Yznv25YrV2J4lH4tKnbObjXnNmvGOAxOjnMgTQNDanUJfhwLvSUnPXYLro5zfiOYDw4-hZDY_e6cvfoHdIK6c_XOKevJ8EneXm2jLzZG23bC1jy5ylIWeENY9PJpaOGgQGTYHyVyCOUezMywkw?purpose=inline)
+<img width="60%" height="auto" alt="image" src="https://github.com/user-attachments/assets/da9f029e-9c3a-46c1-9acb-9b8989a82ad6" />
 
-[docs.sunfounder.com](https://docs.sunfounder.com/projects/esp32-starter-kit/es/latest/arduino/basic_projects/ar_ac_buz.html?utm_source=chatgpt.com)
+
+[docs.sunfounder.com](https://docs.sunfounder.com/projects/esp32-starter-kit/es/latest/arduino/basic_projects/ar_ac_buz.html)
 
 When a buzzer requires a higher drive voltage or more current, use an external driver.
 
@@ -264,13 +265,9 @@ The ESP32 generates:
 
 The period is:
 
-\[
-T=\frac{1}{f}
-\]
+$\displaystyle T = \frac{1}{f}$
 
-\[
-T=\frac{1}{2000}=500\ \mu s
-\]
+$\displaystyle T = \frac{1}{2000} = 500\ \mu s$
 
 For a 50% duty cycle:
 
