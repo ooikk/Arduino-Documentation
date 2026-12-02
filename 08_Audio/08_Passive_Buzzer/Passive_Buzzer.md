@@ -906,6 +906,10 @@ Another example using 2N2222 diode.
 
 <img width="60%" height="auto" alt="image" src="https://github.com/user-attachments/assets/4ff613d2-a0bc-494f-a1d4-1d7d03673ee5" />
 
+**Wiring Diagram:**
+
+<img width="518" height="322" alt="image" src="https://github.com/user-attachments/assets/1294c939-1ea3-49ea-a42c-22812ec469f1" />
+
 
 ### 4.2 Why do we need a flyback diode?
 
