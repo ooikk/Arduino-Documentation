@@ -271,9 +271,9 @@ $\displaystyle T = \frac{1}{2000} = 500\ \mu s$
 
 For a 50% duty cycle:
 
-\[
-T_{ON}=T_{OFF}=250\ \mu s
-\]
+$T_{ON}=T_{OFF}=250\ \mu s$
+
+$\displaystyle T_{ON}=T_{OFF}=250\ \mu s$
 
 [How to Use NE555 Pulse Generator Module - Electropeak](https://images.openai.com/static-rsc-4/MCBb5qbq9Qf33GwXrK2Qba5ISGkD4D6tmwRXne6xK2pwB7NF59KMJ0YJNU0S5asAg7btn-fnMsQlYtcMw6NRTxN2sB4LQgKJnwLiTQ7_F0dIXo8BnJCEn2AzuUeJ5Hc_VfOGDWAsLkrAx6A-w4yPM0z1zvsmH1z8OD6o7OJSt_c?purpose=inline)
 
