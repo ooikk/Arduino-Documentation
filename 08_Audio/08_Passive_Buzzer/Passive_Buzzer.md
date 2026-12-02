@@ -25,6 +25,9 @@ Both require an external oscillating signal, but their electrical characteristic
 
 ### 1.1 Piezoelectric passive buzzer
 
+<img width="544" height="336" alt="image" src="https://github.com/user-attachments/assets/a33f0e30-7e0c-4ffb-9a87-d7dbe4502343" />
+
+
 <img width="476" height="483" alt="image" src="https://github.com/user-attachments/assets/155fb27b-be90-4198-9396-7dbb0ccae04d" />
 
 
@@ -48,6 +51,9 @@ The typical construction consists of:
 The piezoelectric ceramic is normally bonded to a thin metal diaphragm. The combination behaves like a small mechanical vibrating system.
 
 ### 1.2 Electromagnetic passive buzzer
+
+<img width="487" height="312" alt="image" src="https://github.com/user-attachments/assets/d694f064-6c5b-47d9-b39d-2b40eb737c16" />
+
 
 <img width="600" height="400" alt="image" src="https://github.com/user-attachments/assets/183dbb45-e67d-4ac5-bd22-e0276deea91a" />
 
