@@ -908,7 +908,8 @@ Another example using 2N2222 diode.
 
 **Wiring Diagram:**
 
-<img width="448" height="371" alt="image" src="https://github.com/user-attachments/assets/c09eb0fa-cd08-4391-9c74-a4c547e52bc3" />
+<img width="463" height="353" alt="image" src="https://github.com/user-attachments/assets/b79eb2e8-d99f-40ff-9f65-c188dbca9e95" />
+
 
 
 For 16Ω buzzer, max current will be 5/(200 + 16) A = 23mA. Below the spec of max 30mA.
