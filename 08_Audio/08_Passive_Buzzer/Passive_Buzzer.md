@@ -910,9 +910,16 @@ Another example using 2N2222 diode.
 
 <img width="463" height="353" alt="image" src="https://github.com/user-attachments/assets/b79eb2e8-d99f-40ff-9f65-c188dbca9e95" />
 
-
-
 For 16Ω buzzer, max current will be 5/(200 + 16) A = 23mA. Below the spec of max 30mA.
+
+2N2222 NPN Diode:
+
+<img width="489" height="248" alt="image" src="https://github.com/user-attachments/assets/8d847efd-ef1c-4552-bc27-8bef36b1a6b1" />
+
+Rectifier Diodes (1N4007):
+
+<img width="479" height="369" alt="image" src="https://github.com/user-attachments/assets/5115b01f-8eb0-4466-b25b-ee719e5e7240" />
+
 
 ### 4.2 Why do we need a flyback diode?
 
