@@ -310,7 +310,7 @@ No additional library installation is necessary.
 Example:
 
 ```cpp
-#define BUZZER_PIN  GPIO_NUM_15
+#define BUZZER_PIN  15
 
 void setup() {
   Serial.begin(115200);
