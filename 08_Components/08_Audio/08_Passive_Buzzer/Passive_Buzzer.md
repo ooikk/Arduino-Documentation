@@ -1113,9 +1113,9 @@ For your ESP32 Learning Lab, I recommend using this electromagnetic buzzer as th
 
 ---
 
-# Happy Birthday melody - 12085 passive buzzer on ESP32 (GPIO 25)
+# Happy Birthday melody - 12085 passive buzzer on ESP32
 
-Same wiring as `buzzer_test.ino`: GPIO 25 -> 1k resistor -> 2N2222 base, buzzer + to VCC, buzzer - to transistor collector, 1N4148 flyback diode across the buzzer. Upload, open Serial Monitor at 115200, press RESET to hear it again.
+Same wiring as `buzzer_test.ino`: GPIO 4 -> 1k resistor -> 2N2222 base, buzzer + to VCC, buzzer - to transistor collector, 1N4148 flyback diode across the buzzer. Upload, open Serial Monitor at 115200, press RESET to hear it again.
 
 Melody: standard "Happy Birthday" in G major, 3/4 time.
 
