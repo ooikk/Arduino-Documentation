@@ -695,6 +695,11 @@ $I_B = \frac{3.3 - 0.7}{1000} = 2.6\text{ mA}$
 
 This is a reasonable base drive for switching a 30 mA load with an appropriately selected transistor.
 
+**Wiring Diagram**
+
+Same as [Passive Buzzer](https://github.com/ooikk/Arduino-Documentation/blob/main/08_Components/08_Audio/08_Passive_Buzzer/Passive_Buzzer.md#41-recommended-circuit-n-channel-mosfet-driver)
+
+
 **Electromagnetic load consideration:** Unlike a bare piezoelectric element, your buzzer contains an electromagnetic coil. Inductive switching can produce voltage transients. Follow the buzzer manufacturer’s suppression recommendations; do not assume that a flyback diode is required or appropriate across an internally oscillating buzzer without checking its circuit.
 
 ## 5. Software Control
