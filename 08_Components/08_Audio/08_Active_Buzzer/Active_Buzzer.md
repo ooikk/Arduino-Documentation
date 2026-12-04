@@ -724,63 +724,8 @@ void loop() {
 }
 ```
 
-### Can We Change the Buzzer Frequency?
 
-Normally, **no**.
-
-Your buzzer’s internal oscillator determines its frequency:
-
-$f = 2700 \pm 200\text{ Hz}$
-
-You can control:
-
-- Beep duration
-- Beep interval
-- Number of beeps
-- Repetition patterns
-
-You cannot normally use ESP32 PWM to change its internal pitch.
-
-For your ESP32-S3 Arduino IDE 3.3.x environment, the standard GPIO functions are sufficient:
-
-| Arduino API | Purpose |
-|---|---|
-| `pinMode()` | Configure output |
-| `digitalWrite()` | Switch buzzer ON/OFF |
-| `digitalRead()` | Read GPIO |
-| `delay()` | Blocking timing |
-| `millis()` | Non-blocking timing |
-
-No additional buzzer library is necessary.
-
-## 6. Meaning of “REMOVE AFTER WASHING”
-
-Your mechanical drawing explicitly identifies the sticker as a **masking label**.
-
-Its purpose is to cover the sound outlet during PCB manufacturing and washing.
-
-The sequence is:
-
-1. Buzzer is soldered onto the PCB.
-2. PCB undergoes cleaning after soldering.
-3. The masking label protects the sound outlet from cleaning liquid and contaminants.
-4. After washing and drying, the label is removed.
-5. The sound outlet is exposed for normal operation.
-
-For your breadboard experiments, remove the sticker before testing the buzzer.
-
-## 7. One Mechanical Detail Worth Checking
-
-There is a small inconsistency in the manufacturer’s specification:
-
-- Specification table: pin spacing = 5.5 mm
-- Mechanical drawing: the distance between the two pin centres appears to be 5.0 ± 0.2 mm
-
-The drawing also indicates approximately 9 mm body diameter and 5.5 mm body height.
-
-I recommend measuring the actual pin spacing before designing a custom PCB footprint.
-
-## 8. Recommended ESP32 Learning Lab Teaching Objectives
+## 6. Recommended ESP32 Learning Lab Teaching Objectives
 
 I would use this particular buzzer to teach the following concepts:
 
