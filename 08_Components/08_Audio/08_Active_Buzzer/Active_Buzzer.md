@@ -646,9 +646,7 @@ The operating sequence is:
 
 For a simplified conductor in a magnetic field:
 
-$
-F = BIL\sin\theta
-$
+$F = BIL\sin\theta$
 
 Where:
 
