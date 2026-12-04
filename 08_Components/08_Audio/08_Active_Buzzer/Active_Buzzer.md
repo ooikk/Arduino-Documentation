@@ -1,8 +1,11 @@
 # Active Buzzer — Construction, Physics, Hardware Interface and Software Control
 
-The component in your photograph is an **active buzzer**, most likely a small DC-powered electromagnetic or piezoelectric buzzer module. Unlike a passive buzzer, an active buzzer contains an internal oscillator circuit that generates the signal needed to produce sound.
+There are two types of  **active buzzer**, DC-powered electromagnetic or piezoelectric buzzer module. Unlike a passive buzzer, an active buzzer contains an internal oscillator circuit that generates the signal needed to produce sound.
 
 This is an important distinction when interfacing it with an ESP32-S3.
+
+<img width="640" height="640" alt="image" src="https://github.com/user-attachments/assets/29455d56-25f9-4f64-a25f-d0e922d93728" />
+
 
 [Alarms, Buzzers, and Sirens | DigiKey](https://www.digikey.ca/en/products/filter/alarms-buzzers-and-sirens/157)
 
@@ -49,6 +52,10 @@ There are two common technologies.
 
 ### 2.1 Piezoelectric Active Buzzer
 
+
+<img width="60%" height="auto" alt="image" src="https://github.com/user-attachments/assets/f682d34a-ff7a-46b8-8ecb-99d30e5056be" />
+
+
 A piezoelectric buzzer typically contains:
 
 - A brass or metal diaphragm
@@ -66,6 +73,9 @@ When the oscillator applies an alternating voltage:
 5. Pressure waves travel through the air and reach our ears as sound.
 
 ### 2.2 Electromagnetic Active Buzzer
+
+<img width="60%" height="auto" alt="image" src="https://github.com/user-attachments/assets/0dada157-8554-4a3d-8ea3-1a9c15f218d4" />
+
 
 An electromagnetic buzzer typically contains:
 
@@ -100,14 +110,12 @@ Sound is a mechanical wave that propagates through air.
 
 The vibration frequency determines the perceived pitch.
 
-\[
-f = \frac{1}{T}
-\]
+$f = \frac{1}{T}$
 
 Where:
 
-- \(f\) = frequency in Hz
-- \(T\) = vibration period in seconds
+- $f$ = frequency in Hz
+- $T$ = vibration period in seconds
 
 For example:
 
@@ -145,6 +153,9 @@ The ceramic expands or contracts when the electric field changes, but a constant
 It will not continuously vibrate and produce a sustained tone.
 
 The internal oscillator solves this problem by repeatedly switching the electrical signal.
+
+<img width="60%" height="auto" alt="image" src="https://github.com/user-attachments/assets/b22a0b40-4e36-4f15-87f5-b48ef9be7226" />
+
 
 The sequence is:
 
@@ -199,6 +210,9 @@ The recommended approach is to use an external transistor as a switch.
 
 ### 4.3 Recommended Circuit: NPN Transistor Driver
 
+<img width="70%" height="auto" alt="image" src="https://github.com/user-attachments/assets/bd39e991-d348-459c-96cd-4ce4115400e8" />
+
+
 Use an NPN transistor such as **2N2222** or **BC337**.
 
 | Connection | Description |
@@ -230,15 +244,12 @@ A logic-level N-channel MOSFET can also be used instead of the NPN transistor.
 
 Consider the following power calculation:
 
-\[
-P = V \times I
-\]
+$P = V \times I$
+
 
 For a 5 V, 30 mA buzzer:
 
-\[
-P = 5 \times 0.03 = 0.15\text{ W}
-\]
+$P = 5 \times 0.03 = 0.15\text{ W}$
 
 The buzzer consumes **150 mW** while operating.
 
@@ -416,6 +427,8 @@ For an active buzzer, use `digitalWrite()` for normal operation.
 
 This sticker has an important purpose. It is not a decorative label or an instruction to wash the buzzer.
 
+<img width="50%" height="auto" alt="image" src="https://github.com/user-attachments/assets/a3e92e85-10f8-46cf-888e-a4d747826417" />
+
 The explanation is related to the industrial PCB manufacturing process.
 
 ### 7.1 PCB Manufacturing and Cleaning
@@ -448,6 +461,7 @@ This can potentially:
 - Damage sensitive internal components
 
 The sticker temporarily covers the sound outlet to protect the buzzer during the manufacturing cleaning process.
+
 
 ### 7.3 When Should You Remove the Sticker?
 
@@ -527,7 +541,8 @@ The next useful experiment would be to connect both types to the ESP32-S3 and us
 
 # TMB09A05 Active Electromagnetic Buzzer
 
-Excellent. This specification resolves an important uncertainty from the previous explanation.
+
+
 
 Your component is definitively an **active electromagnetic buzzer**, not a piezoelectric buzzer.
 
@@ -544,7 +559,14 @@ This means your ESP32 Learning Lab should classify this component as a **5 V act
 
 ## 1. Confirmed Component Identification
 
-**Model:** XHX DZ-TMB09A05  
+<img width="50%" height="auto" alt="image" src="https://github.com/user-attachments/assets/ed4a4ceb-0511-48e4-b746-bbd2a68072f2" />
+
+<img width="60%" height="775" alt="image" src="https://github.com/user-attachments/assets/a93c2f4a-fd84-4d09-ac92-1cdbf3e05c5d" />
+
+<img width="60%" height="332" alt="image" src="https://github.com/user-attachments/assets/d899322f-e92a-46c6-aa45-3c93aa5cc408" />
+
+
+**Model:** [XHX DZ-TMB09A05](https://item.taobao.com/item.htm?id=17021070328&mi_id=0000P8dOxzRbPSroUipkiknC3DlKs9TnKkKU9h_R553gZ0o&pvid=e85e293c-8368-4d45-8fa1-c869330a05ec&scm=1007.54964.509742.0&skuId=4849835764780&spm=pc_detail.30350276.201876.d1.fc161eb50HSO7J&utparam=%7B%22x_object_type%22%3A%22item%22%2C%22matchType%22%3A%22MAIN_SWING_I2I%22%2C%22item_price%22%3A%220.46%22%2C%22umpCalled%22%3Atrue%2C%22pc_scene%22%3A%2220001%22%2C%22userId%22%3A2216681067462%2C%22ab_info%22%3A%2244964%23509742%23-1%23%22%2C%22tpp_buckets%22%3A%2244964%23509742%23-1%23%22%2C%22aplus_abtest%22%3A%22422286f2b9ab503b6b5ccd5b85eae5dc%22%2C%22isLogin%22%3Atrue%2C%22abid%22%3A%220%22%2C%22pc_pvid%22%3A%22e85e293c-8368-4d45-8fa1-c869330a05ec%22%2C%22isWeekLogin%22%3Afalse%2C%22rn%22%3A0%2C%22item_ecpm%22%3A0%2C%22ump_price%22%3A%220.46%22%2C%22isXClose%22%3Afalse%2C%22x_object_id%22%3A17021070328%7D&xxc=home_recommend)  
 **Type:** Active electromagnetic buzzer  
 **Manufacturer’s specification supplied in your image**
 
@@ -570,9 +592,7 @@ This means your ESP32 Learning Lab should classify this component as a **5 V act
 
 The frequency range is:
 
-\[
-2500\text{ Hz} \leq f \leq 2900\text{ Hz}
-\]
+$2500\text{ Hz} \leq f \leq 2900\text{ Hz}$
 
 This is a relatively high-pitched audible tone.
 
@@ -580,11 +600,16 @@ This is a relatively high-pitched audible tone.
 
 The manufacturer’s description confirms that this buzzer uses **electromagnetic** sound generation.
 
+<img width="60%" height="auto" alt="image" src="https://github.com/user-attachments/assets/6bf98d5b-0243-4a52-837b-79ad206e7306" />
+
+
 ### Your Buzzer: Electromagnetic
 
 - Coil and magnetic element
 - Magnetic force moves diaphragm
 - Internal oscillator drives the coil
+
+<img width="60%" height="auto" alt="image" src="https://github.com/user-attachments/assets/2dabd4e8-49b3-41e4-bf66-96473879ab14" />
 
 ### Piezoelectric Buzzer
 
@@ -599,6 +624,8 @@ This introduces an additional consideration when designing its transistor driver
 ## 3. How the Electromagnetic Buzzer Produces Sound
 
 The internal construction is different from the piezoelectric version.
+
+<img width="60%" height="auto" alt="image" src="https://github.com/user-attachments/assets/ed251a30-0b5a-4b9e-84ff-29bbb6576c5a" />
 
 The operating sequence is:
 
@@ -615,17 +642,17 @@ The operating sequence is:
 
 For a simplified conductor in a magnetic field:
 
-\[
+$
 F = BIL\sin\theta
-\]
+$
 
 Where:
 
-- \(F\) = magnetic force
-- \(B\) = magnetic flux density
-- \(I\) = current
-- \(L\) = conductor length
-- \(\theta\) = angle between conductor and magnetic field
+- $F$ = magnetic force
+- $B$ = magnetic flux density
+- $I$ = current
+- $L$ = conductor length
+- $\theta$ = angle between conductor and magnetic field
 
 The actual force in the buzzer depends on its magnetic circuit and mechanical construction, but this equation illustrates the underlying electromagnetic principle.
 
@@ -633,19 +660,17 @@ The actual force in the buzzer depends on its magnetic circuit and mechanical co
 
 Your confirmed electrical specifications are:
 
-\[
-V = 5\text{ V}, \quad I = 30\text{ mA}
-\]
+$V = 5\text{ V}, \quad I = 30\text{ mA}$
 
 Power consumption:
 
-\[
-P = VI = 5 \times 0.03 = 0.15\text{ W}
-\]
+$P = VI = 5 \times 0.03 = 0.15\text{ W}$
 
 ### Recommended Interface
 
 Use an **NPN transistor driver**.
+
+<img width="60%" height="auto" alt="image" src="https://github.com/user-attachments/assets/6f5eb34c-e72c-46b1-9803-81a833e62ea2" />
 
 [SunFounder ESP32 Starter Kit — Beep Project](https://docs.sunfounder.com/projects/esp32-starter-kit/es/latest/arduino/basic_projects/ar_ac_buz.html)
 
@@ -664,9 +689,7 @@ Suitable transistor examples include **2N2222** and **BC337**.
 
 The 1 kΩ base resistor provides approximately:
 
-\[
-I_B = \frac{3.3 - 0.7}{1000} = 2.6\text{ mA}
-\]
+$I_B = \frac{3.3 - 0.7}{1000} = 2.6\text{ mA}$
 
 This is a reasonable base drive for switching a 30 mA load with an appropriately selected transistor.
 
@@ -705,9 +728,7 @@ Normally, **no**.
 
 Your buzzer’s internal oscillator determines its frequency:
 
-\[
-f = 2700 \pm 200\text{ Hz}
-\]
+$f = 2700 \pm 200\text{ Hz}$
 
 You can control:
 
