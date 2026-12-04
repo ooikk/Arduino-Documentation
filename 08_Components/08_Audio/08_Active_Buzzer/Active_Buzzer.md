@@ -600,18 +600,22 @@ This is a relatively high-pitched audible tone.
 
 The manufacturer’s description confirms that this buzzer uses **electromagnetic** sound generation.
 
-<img width="60%" height="auto" alt="image" src="https://github.com/user-attachments/assets/6bf98d5b-0243-4a52-837b-79ad206e7306" />
+
 
 
 ### Your Buzzer: Electromagnetic
+
+<img width="60%" height="auto" alt="image" src="https://github.com/user-attachments/assets/6bf98d5b-0243-4a52-837b-79ad206e7306" />
 
 - Coil and magnetic element
 - Magnetic force moves diaphragm
 - Internal oscillator drives the coil
 
-<img width="60%" height="auto" alt="image" src="https://github.com/user-attachments/assets/2dabd4e8-49b3-41e4-bf66-96473879ab14" />
+
 
 ### Piezoelectric Buzzer
+
+<img width="60%" height="auto" alt="image" src="https://github.com/user-attachments/assets/2dabd4e8-49b3-41e4-bf66-96473879ab14" />
 
 - Piezoelectric ceramic
 - Electric field deforms ceramic
