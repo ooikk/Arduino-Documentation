@@ -1,4 +1,4 @@
-# Install Library Downloaded zip
+# Install Library from zip file
 
 You can install Library directly from official GitHub repository. This avoids relying on the Library Manager search.
 
