@@ -4,6 +4,7 @@
 #include <HTTPClient.h>
 #include <ArduinoJson.h>
 #include <vector>
+#include "Audio.h"
 
 // =====================================================
 // WiFi configuration
@@ -68,6 +69,212 @@ int displayedCountryCount = 0;
 int getCountryContinent(const String& countryCode);
 
 // =====================================================
+// Audio player
+// =====================================================
+
+#define I2S_BCLK 5
+#define I2S_LRC 6
+#define I2S_DOUT 4
+
+
+
+Audio audio;
+
+int currentStationIndex = -1;
+int audioVolume = 17;
+
+bool isPlaying = false;
+
+void audioInfo(Audio::msg_t m) {
+  Serial.printf("[AUDIO] %s: %s\n", m.s, m.msg);
+}
+
+
+
+
+// =====================================================
+// Resolve HTTP redirect before audio playback
+// =====================================================
+
+
+String resolveStreamURL(const String& originalURL) {
+
+  WiFiClientSecure tlsClient;
+  tlsClient.useBuiltinCACertBundle();
+
+  HTTPClient http;
+
+  // Capture the Location response header.
+  const char* headerKeys[] = { "Location" };
+  http.collectHeaders(headerKeys, 1);
+
+  // Handle redirects manually.
+  http.setFollowRedirects(HTTPC_DISABLE_FOLLOW_REDIRECTS);
+
+  http.setConnectTimeout(10000);
+  http.setTimeout(10000);
+
+  Serial.println("\n[REDIRECT] Resolving stream URL:");
+  Serial.println(originalURL);
+
+  if (!http.begin(tlsClient, originalURL)) {
+    Serial.println("[REDIRECT] HTTP begin failed");
+    return "";
+  }
+
+  int httpCode = http.GET();
+
+  Serial.printf("[REDIRECT] HTTP response: %d\n", httpCode);
+
+  String finalURL = "";
+
+  if (httpCode == HTTP_CODE_OK) {
+
+    // No redirect. Use the original URL.
+    finalURL = originalURL;
+
+    Serial.println("[REDIRECT] No redirect. Using original URL.");
+
+  } else if (
+    httpCode == HTTP_CODE_MOVED_PERMANENTLY || httpCode == HTTP_CODE_FOUND || httpCode == HTTP_CODE_SEE_OTHER || httpCode == HTTP_CODE_TEMPORARY_REDIRECT || httpCode == HTTP_CODE_PERMANENT_REDIRECT) {
+
+    // Read the redirect destination.
+    finalURL = http.header("Location");
+
+    if (finalURL.length() > 0) {
+
+      // Handle relative Location URLs.
+      if (finalURL.startsWith("/")) {
+
+        String baseURL = originalURL;
+        int schemeEnd = baseURL.indexOf("://");
+
+        if (schemeEnd >= 0) {
+          int hostEnd = baseURL.indexOf("/", schemeEnd + 3);
+
+          if (hostEnd >= 0) {
+            baseURL = baseURL.substring(0, hostEnd);
+          }
+        }
+
+        finalURL = baseURL + finalURL;
+      }
+
+      Serial.println("[REDIRECT] Location found:");
+      Serial.println(finalURL);
+
+    } else {
+
+      Serial.println("[REDIRECT] Location header missing");
+      finalURL = "";
+    }
+
+  } else {
+
+    // Any other response is treated as a resolution failure.
+    Serial.printf("[REDIRECT] Resolution failed. HTTP code: %d\n",
+                  httpCode);
+
+    finalURL = "";
+  }
+
+  http.end();
+  tlsClient.stop();
+
+  return finalURL;
+}
+
+
+
+
+void playStation(int number) {
+
+  int index = number - currentOffset - 1;
+
+  if (index < 0 || index >= stationCount) {
+    Serial.println("Invalid station number.");
+    return;
+  }
+
+  Station& station = stations[index];
+
+  if (station.streamURL.length() == 0) {
+    Serial.println("Station has no valid stream URL.");
+    return;
+  }
+
+  Serial.printf("\nPlaying station: %s\n",
+                station.name.c_str());
+
+  Serial.printf("Original stream URL: %s\n",
+                station.streamURL.c_str());
+
+  // Stop previous stream.
+  audio.stopSong();
+
+  currentStationIndex = index;
+
+  // Preserve the original URL for fallback.
+  String originalURL = station.streamURL;
+
+  // Upgrade HTTP to HTTPS for redirect detection.
+  String requestURL = originalURL;
+
+  if (requestURL.startsWith("http://")) {
+    requestURL = "https://" + requestURL.substring(7);
+  }
+
+  Serial.println("[RADIO] URL submitted for redirect resolution:");
+  Serial.println(requestURL);
+
+  // Attempt to resolve the redirect.
+  String resolvedURL = resolveStreamURL(requestURL);
+
+  // Select the URL for playback.
+  String playbackURL;
+
+  if (resolvedURL.length() > 0) {
+
+    playbackURL = resolvedURL;
+
+    Serial.println("[RADIO] Redirect resolved successfully.");
+
+  } else {
+
+    // Redirect resolution failed.
+    // Revert to the original station URL.
+    playbackURL = originalURL;
+
+    Serial.println("[RADIO] Redirect resolution failed.");
+    Serial.println("[RADIO] Falling back to original station URL.");
+  }
+
+  Serial.println("[RADIO] Final playback URL:");
+  Serial.println(playbackURL);
+
+  // Connect to the selected stream URL.
+  bool result = audio.connecttohost(
+    playbackURL.c_str());
+
+  if (result) {
+
+    isPlaying = true;
+
+    audio.setVolume(audioVolume);
+
+    Serial.println("[AUDIO] Connection initiated.");
+
+  } else {
+
+    isPlaying = false;
+
+    Serial.println("[AUDIO] Unable to initiate audio connection.");
+  }
+}
+
+
+
+// =====================================================
 // URL encoding
 // =====================================================
 
@@ -126,6 +333,7 @@ bool getApiData(const String& path, JsonDocument& doc) {
     }
 
     int httpCode = http.GET();
+
 
     Serial.printf("HTTP response code: %d\n", httpCode);
 
@@ -708,20 +916,31 @@ void selectCountry(int number) {
 
 void printHelp() {
 
-  Serial.println("\n========== INTERNET RADIO ==========");
-  Serial.println("c       - Display all countries");
-  Serial.println("c 1     - Display countries in Asia");
-  Serial.println("c 2     - Display countries in Europe");
-  Serial.println("c 3     - Display countries in Africa");
-  Serial.println("c 4     - Display countries in North America");
-  Serial.println("c 5     - Display countries in South America");
-  Serial.println("c 6     - Display countries in Oceania");
-  Serial.println("s <n>   - Select country number");
-  Serial.println("f <keyword> - Search station name, genre or tags");
-  Serial.println("n       - Next station page");
-  Serial.println("b       - Previous station page");
-  Serial.println("?       - Help");
-  Serial.println("====================================");
+
+  Serial.println();
+  Serial.println(F("========== ESP32 Internet Radio =========="));
+
+  Serial.println(F("\n[Radio Browser]"));
+  Serial.println(F("  c                 - List all countries"));
+  Serial.println(F("  c <1-6>           - List countries by continent"));
+  Serial.println(F("                    - Asia, Europe, Africa, North America, South America, Oceania"));
+  Serial.println(F("  s <n>             - Select country by number"));
+  Serial.println(F("  f <keyword>       - Filter stations by name, genre or tags"));
+  Serial.println(F("  n                 - Next page of stations"));
+  Serial.println(F("  b                 - Previous page of stations"));
+
+  Serial.println(F("\n[Audio Playback]"));
+  Serial.println(F("  p <n>             - Play station number"));
+  Serial.println(F("  t                 - Toggle pause/resume"));
+  Serial.println(F("  x                 - Stop playback"));
+  Serial.println(F("  +                 - Increase volume"));
+  Serial.println(F("  -                 - Decrease volume"));
+
+  Serial.println(F("\n[General]"));
+  Serial.println(F("  ?                 - Display this help menu"));
+
+  Serial.println(F("=========================================="));
+  Serial.println();
 }
 
 bool isValidNumber(const String& input) {
@@ -883,6 +1102,61 @@ void processCommand(String command) {
         break;
       }
 
+    // BEGIN: Audio play back command
+    case 'p':
+      {
+        String argument = command.substring(1);
+        argument.trim();
+
+        if (!isValidNumber(argument)) {
+          Serial.println("Usage: p <station number>");
+          break;
+        }
+
+        playStation(argument.toInt());
+        break;
+      }
+
+    case 't':
+      {
+        audio.pauseResume();
+        break;
+      }
+
+    case 'x':
+      {
+        audio.stopSong();
+        isPlaying = false;
+        currentStationIndex = -1;
+
+        Serial.println("Playback stopped.");
+        break;
+      }
+
+    case '+':
+      {
+        if (audioVolume < 21) {
+          audioVolume++;
+          audio.setVolume(audioVolume);
+        }
+
+        Serial.printf("Volume: %d\n", audioVolume);
+        break;
+      }
+
+    case '-':
+      {
+        if (audioVolume > 0) {
+          audioVolume--;
+          audio.setVolume(audioVolume);
+        }
+
+        Serial.printf("Volume: %d\n", audioVolume);
+        break;
+      }
+
+      // END: Audio play back commands
+
     case '?':
       printHelp();
       break;
@@ -928,6 +1202,17 @@ void setup() {
   Serial.print("IP address: ");
   Serial.println(WiFi.localIP());
 
+  // BEGIN: Initialize Audio
+  Audio::audio_info_callback = audioInfo;
+
+  audio.setPinout(
+    I2S_BCLK,
+    I2S_LRC,
+    I2S_DOUT);
+
+  audio.setVolume(audioVolume);
+  // END: Initialize Audio
+
   printHelp();
 }
 
@@ -936,6 +1221,11 @@ void setup() {
 // =====================================================
 
 void loop() {
+  static unsigned long lastBufferReport = 0;
+  // Audio processing must run continuously
+  audio.loop();
+
+
 
   if (Serial.available()) {
 
@@ -943,4 +1233,27 @@ void loop() {
 
     processCommand(command);
   }
+
+  // Buffer monitoring
+  if (isPlaying && millis() - lastBufferReport >= 5000) {
+
+    lastBufferReport = millis();
+
+    size_t filled = audio.inBufferFilled();
+    size_t total = audio.getInBufferSize();
+
+    float percentage = total > 0
+                         ? (float)filled / total * 100.0
+                         : 0.0;
+
+    Serial.printf("[BUFFER] %.1f%%\n", percentage);
+
+    Serial.printf(
+      "[BUFFER] Filled: %lu | Free: %lu | Total: %lu\n",
+      (unsigned long)filled,
+      (unsigned long)audio.inBufferFree(),
+      (unsigned long)total);
+  }
+
+  vTaskDelay(1);
 }
