@@ -5,6 +5,12 @@
 #include <ArduinoJson.h>
 #include <vector>
 #include "Audio.h"
+#include "Station.h"
+
+
+#include "FavouriteManager.h"
+
+FavouriteManager favourites;
 
 // =====================================================
 // WiFi configuration
@@ -24,6 +30,22 @@ const char* API_HOSTS[] = {
 const int API_HOST_COUNT =
   sizeof(API_HOSTS) / sizeof(API_HOSTS[0]);
 
+
+
+// Wi-Fi connection status
+volatile bool wifiConnected = false;
+volatile bool wifiDisconnectedEvent = false;
+volatile bool wifiGotIPEvent = false;
+
+// Reconnection control
+unsigned long nextWiFiReconnectTime = 0;
+
+unsigned long wifiRetryDelay = 1000;  // Start with 1 second
+
+const unsigned long WIFI_RETRY_MAX = 30000;  // Maximum 30 seconds
+
+
+
 // =====================================================
 // Application configuration
 // =====================================================
@@ -37,6 +59,7 @@ struct Country {
   int stationCount;
 };
 
+/**  moved to Station.h
 struct Station {
   String stationUUID;  // Unique station identifier; useful for favourites
   String name;         // Display name
@@ -49,6 +72,7 @@ struct Station {
   bool online;  // Last known station availability
 };
 
+*/
 
 Country countries[MAX_COUNTRIES];
 int countryCount = 0;
@@ -67,6 +91,9 @@ bool hasNextPage = false;
 int displayedCountryIndices[MAX_COUNTRIES];
 int displayedCountryCount = 0;
 int getCountryContinent(const String& countryCode);
+
+// Save for WiFi recovery
+String currentStationURL = "";
 
 // =====================================================
 // Audio player
@@ -252,6 +279,9 @@ void playStation(int number) {
   Serial.println("[RADIO] Final playback URL:");
   Serial.println(playbackURL);
 
+  // Save the URL for Wi-Fi recovery.
+  currentStationURL = playbackURL;
+
   // Connect to the selected stream URL.
   bool result = audio.connecttohost(
     playbackURL.c_str());
@@ -272,7 +302,34 @@ void playStation(int number) {
   }
 }
 
+void playFavourite(int number) {
 
+  int index = number - 1;
+
+  Station favourite;
+
+  if (number < 1 || !favourites.get(index, favourite)) {
+    Serial.println("[FAV] Invalid favourite number.");
+    return;
+  }
+
+  // Temporarily place the favourite in stations[0].
+  stations[0] = favourite;
+
+  // Configure the existing playback function to select stations[0].
+  int savedOffset = currentOffset;
+  int savedStationCount = stationCount;
+
+  currentOffset = 0;
+  stationCount = 1;
+
+  // Reuse the original playback implementation.
+  playStation(1);
+
+  // Restore the Radio Browser pagination state.
+  currentOffset = savedOffset;
+  stationCount = savedStationCount;
+}
 
 // =====================================================
 // URL encoding
@@ -737,7 +794,7 @@ void listStations() {
   }
 
   // -----------------------------------------
-  // CASE 2: Search by name OR genre/tag.
+  // CASE 2: Search by name OR genre/tag OR language.
   // -----------------------------------------
 
   else {
@@ -779,9 +836,26 @@ void listStations() {
     bool tagOK = fetchStations(tagPath);
 
 
-    // Continue only if both API requests succeeded.
-    if (!nameOK || !tagOK) {
-      Serial.println("Station search incomplete: one API request failed.");
+    // API call 3: Search station language.
+    String languagePath = "/json/stations/search?countrycode=";
+    languagePath += selectedCountryCode;
+
+    languagePath += "&language=";
+    languagePath += urlEncode(stationNameFilter);
+
+    languagePath += "&hidebroken=true";
+    languagePath += "&order=votes&reverse=true";
+    languagePath += "&limit=" + String(fetchLimit);
+    languagePath += "&offset=0";
+
+    Serial.println("Searching station languages...");
+
+    bool languageOK = fetchStations(languagePath);
+
+
+    // Continue only if all three API requests succeeded.
+    if (!nameOK || !tagOK || !languageOK) {
+      Serial.println("Station search incomplete: an API request failed.");
       return;
     }
   }
@@ -925,7 +999,7 @@ void printHelp() {
   Serial.println(F("  c <1-6>           - List countries by continent"));
   Serial.println(F("                    - Asia, Europe, Africa, North America, South America, Oceania"));
   Serial.println(F("  s <n>             - Select country by number"));
-  Serial.println(F("  f <keyword>       - Filter stations by name, genre or tags"));
+  Serial.println(F("  f <keyword>       - Filter name, genre, tags or language"));
   Serial.println(F("  n                 - Next page of stations"));
   Serial.println(F("  b                 - Previous page of stations"));
 
@@ -935,6 +1009,14 @@ void printHelp() {
   Serial.println(F("  x                 - Stop playback"));
   Serial.println(F("  +                 - Increase volume"));
   Serial.println(F("  -                 - Decrease volume"));
+
+  Serial.println(F("\n[Favourite Manager commands:]"));
+  Serial.println(F("  v add <n>   -> Add station number <n> to favourites"));
+  Serial.println(F("  v remove <n> -> Remove favourite number <n>"));
+  Serial.println(F("  v count     -> Show favourite count"));
+  Serial.println(F("  v get <n>   -> Retrieve favourite by index (0-based)"));
+  Serial.println(F("  v list      -> List all favourite stations"));
+  Serial.println(F("  v play <n>  -> Play favourite number <n>"));
 
   Serial.println(F("\n[General]"));
   Serial.println(F("  ?                 - Display this help menu"));
@@ -972,6 +1054,131 @@ void processCommand(String command) {
   char cmd = tolower(command[0]);
 
   switch (cmd) {
+
+    case 'v':
+      {
+        String argument = command.substring(1);
+        argument.trim();
+        argument.toLowerCase();
+
+        if (argument.startsWith("add")) {
+          String numberString = argument.substring(3);
+          numberString.trim();
+
+          if (numberString.length() == 0) {
+            Serial.println("Usage: v add <station_number>");
+            break;
+          }
+
+          int number = numberString.toInt();
+          int index = number - currentOffset - 1;
+
+          if (index < 0 || index >= stationCount) {
+            Serial.println("[FAV] Invalid station number.");
+            break;
+          }
+
+          if (favourites.add(stations[index])) {
+            Serial.printf("[FAV] Added: %s\n",
+                          stations[index].name.c_str());
+          } else {
+            Serial.println("[FAV] Failed to add station.");
+          }
+
+        } else if (argument == "count") {
+          Serial.printf("[FAV] Total favourites: %d\n",
+                        favourites.count());
+        } else if (argument.startsWith("get ")) {
+          String indexString = argument.substring(4);
+          indexString.trim();
+
+          int number = indexString.toInt();
+          int index = number - 1;
+
+          Station favourite;
+          if (number >= 1 && favourites.get(index, favourite)) {
+            Serial.printf("[FAV] %d: %s\n", number,
+                          favourite.name.c_str());
+            Serial.printf("  URL: %s\n", favourite.streamURL.c_str());
+          } else {
+            Serial.println("[FAV] Invalid favourite number.");
+          }
+
+        } else if (argument == "list") {
+          int total = favourites.count();
+
+          if (total == 0) {
+            Serial.println(F("[FAV] No favourite stations saved."));
+            break;
+          }
+
+          Serial.printf("\n[FAV] Favourite Stations (%d):\n", total);
+          Serial.println(F("----------------------------------------"));
+
+          for (int i = 0; i < total; i++) {
+            Station favourite;
+
+            if (favourites.get(i, favourite)) {
+              Serial.printf("%2d. %s\n",
+                            i + 1,
+                            favourite.name.c_str());
+
+              Serial.printf("    Codec: %s | Bitrate: %d kbps\n",
+                            favourite.codec.c_str(),
+                            favourite.bitrate);
+
+              Serial.printf("    URL: %s\n",
+                            favourite.streamURL.c_str());
+            } else {
+              Serial.printf("%2d. [Failed to retrieve favourite]\n", i + 1);
+            }
+          }
+
+          Serial.println(F("----------------------------------------"));
+
+        } else if (argument.startsWith("remove ")) {
+          String numberString = argument.substring(7);
+          numberString.trim();
+
+          int number = numberString.toInt();
+          int index = number - 1;
+
+          if (number < 1 || !favourites.remove(index)) {
+            Serial.println("[FAV] Invalid favourite number or removal failed.");
+          } else {
+            Serial.printf("[FAV] Favourite %d removed successfully.\n", number);
+          }
+
+        } else if (argument.startsWith("play ")) {
+
+          String numberString = argument.substring(5);
+          numberString.trim();
+
+          if (!isValidNumber(numberString)) {
+            Serial.println("Usage: v play <favourite number>");
+            break;
+          }
+
+          int number = numberString.toInt();
+          int total = favourites.count();
+
+          if (number < 1 || number > total) {
+            Serial.printf("Invalid favourite number. Enter 1-%d.\n", total);
+            break;
+          }
+
+          playFavourite(number);
+        } else {
+          Serial.println(F("\n[Favourite Manager commands:]"));
+          Serial.println(F("  v add <n>   -> Add station number <n> to favourites"));
+          Serial.println(F("  v remove <n> -> Remove favourite number <n>"));
+          Serial.println(F("  v count     -> Show favourite count"));
+          Serial.println(F("  v get <n>   -> Retrieve favourite by index (0-based)"));
+          Serial.println(F("  v list      -> List all favourite stations"));
+          Serial.println(F("  v play <n>  -> Play favourite number <n>"));
+        }
+        break;
+      }
 
     case 'c':
       {
@@ -1168,6 +1375,89 @@ void processCommand(String command) {
 }
 
 // =====================================================
+// WiFi reconnection helper functions
+// =====================================================
+
+void WiFiEvent(WiFiEvent_t event) {
+
+  switch (event) {
+
+    case ARDUINO_EVENT_WIFI_STA_DISCONNECTED:
+      wifiConnected = false;
+      wifiDisconnectedEvent = true;
+      break;
+
+    case ARDUINO_EVENT_WIFI_STA_GOT_IP:
+      wifiConnected = true;
+      wifiGotIPEvent = true;
+      break;
+
+    default:
+      break;
+  }
+}
+
+void handleWiFiReconnect() {
+
+  // Process Wi-Fi disconnection event
+  if (wifiDisconnectedEvent) {
+    wifiDisconnectedEvent = false;
+
+    Serial.println();
+    Serial.println("[WiFi] Connection lost!");
+    Serial.println("[WiFi] Automatic reconnection started...");
+  }
+
+  // Process successful connection event
+  if (wifiGotIPEvent) {
+    wifiGotIPEvent = false;
+
+    Serial.println();
+    Serial.println("[WiFi] Reconnected successfully!");
+    Serial.print("[WiFi] IP Address: ");
+    Serial.println(WiFi.localIP());
+
+    if (isPlaying && currentStationURL.length() > 0) {
+      Serial.println("[AUDIO] Reconnecting previous station...");
+
+      audio.connecttohost(currentStationURL.c_str());
+      audio.setVolume(audioVolume);
+    }
+
+
+    // Reset retry interval after successful connection
+    wifiRetryDelay = 1000;
+    nextWiFiReconnectTime = 0;
+  }
+
+  // No reconnection needed if Wi-Fi is connected
+  if (wifiConnected) {
+    return;
+  }
+
+  // Wait until the next retry time
+  if (millis() < nextWiFiReconnectTime) {
+    return;
+  }
+
+  Serial.printf("[WiFi] Reconnecting... next retry interval: %lu ms\n",
+                wifiRetryDelay);
+
+  // Request Wi-Fi reconnection
+  WiFi.reconnect();
+
+  // Schedule next retry
+  nextWiFiReconnectTime = millis() + wifiRetryDelay;
+
+  // Exponential backoff, capped at 30 seconds
+  wifiRetryDelay *= 2;
+
+  if (wifiRetryDelay > WIFI_RETRY_MAX) {
+    wifiRetryDelay = WIFI_RETRY_MAX;
+  }
+}
+
+// =====================================================
 // Setup
 // =====================================================
 
@@ -1176,8 +1466,23 @@ void setup() {
   Serial.begin(115200);
   delay(1000);
 
+
   Serial.println("\nESP32-S3 INTERNET RADIO");
   Serial.println("======================");
+
+  if (favourites.begin()) {
+    Serial.printf("[FAV] Total favourites: %d\n", favourites.count());
+  }
+
+  // Register Wi-Fi event callback
+  WiFi.onEvent(WiFiEvent);
+
+  // Disable built-in automatic reconnect.
+  // We will manage retry timing ourselves.
+  WiFi.setAutoReconnect(false);
+
+
+
 
   WiFi.mode(WIFI_STA);
   WiFi.begin(WIFI_SSID, WIFI_PASSWORD);
@@ -1213,6 +1518,7 @@ void setup() {
   audio.setVolume(audioVolume);
   // END: Initialize Audio
 
+
   printHelp();
 }
 
@@ -1222,6 +1528,10 @@ void setup() {
 
 void loop() {
   static unsigned long lastBufferReport = 0;
+  static unsigned long lastBufferFilled = 0;
+
+  handleWiFiReconnect();
+
   // Audio processing must run continuously
   audio.loop();
 
@@ -1235,25 +1545,38 @@ void loop() {
   }
 
   // Buffer monitoring
-  if (isPlaying && millis() - lastBufferReport >= 5000) {
+  if (isPlaying && millis() - lastBufferReport >= 10000) {
 
     lastBufferReport = millis();
 
-    size_t filled = audio.inBufferFilled();
+    unsigned long filled = audio.inBufferFilled();
     size_t total = audio.getInBufferSize();
 
-    float percentage = total > 0
-                         ? (float)filled / total * 100.0
-                         : 0.0;
+    unsigned long difference =
+      (filled > lastBufferFilled)
+        ? (filled - lastBufferFilled)
+        : (lastBufferFilled - filled);
 
-    Serial.printf("[BUFFER] %.1f%%\n", percentage);
+    // Print only if buffer changes by at least 10 KB
+    if (difference >= 5000)
 
-    Serial.printf(
-      "[BUFFER] Filled: %lu | Free: %lu | Total: %lu\n",
-      (unsigned long)filled,
-      (unsigned long)audio.inBufferFree(),
-      (unsigned long)total);
+    {
+      lastBufferFilled = filled;
+
+      float percentage = total > 0
+                           ? (float)filled / total * 100.0
+                           : 0.0;
+
+      Serial.printf("[BUFFER] %.1f%%\n", percentage);
+
+      Serial.printf(
+        "[BUFFER] Filled: %lu | Free: %lu | Total: %lu\n",
+        filled,
+        (unsigned long)audio.inBufferFree(),
+        (unsigned long)total);
+    }
   }
 
-  vTaskDelay(1);
+
+  //vTaskDelay(1);   // Approximately 1 FreeRTOS tick (1 ms)
 }
