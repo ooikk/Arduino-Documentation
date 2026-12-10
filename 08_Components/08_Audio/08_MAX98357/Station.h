@@ -7,6 +7,7 @@ struct Station {
   String stationUUID;  // Unique station identifier; useful for favourites
   String name;         // Display name
   String streamURL;    // Actual audio streaming URL
+  String favicon;      // Station logo/image URL from Radio Browser
   String codec;        // MP3, AAC, OGG, etc.
   String language;     // Station language
   String tags;         // Genre and other classifications

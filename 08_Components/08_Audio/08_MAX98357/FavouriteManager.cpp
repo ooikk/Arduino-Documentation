@@ -116,6 +116,7 @@ bool FavouriteManager::add(const Station& station) {
   String uuidKey = makeKey("uuid", currentCount);
   String nameKey = makeKey("name", currentCount);
   String urlKey = makeKey("url", currentCount);
+  String faviconKey = makeKey("favicon", currentCount);
   String codecKey = makeKey("codec", currentCount);
   String langKey = makeKey("lang", currentCount);
   String tagsKey = makeKey("tags", currentCount);
@@ -126,6 +127,7 @@ bool FavouriteManager::add(const Station& station) {
   success &= saveString(uuidKey.c_str(), station.stationUUID);
   success &= saveString(nameKey.c_str(), station.name);
   success &= saveString(urlKey.c_str(), station.streamURL);
+  success &= saveString(faviconKey.c_str(), station.favicon);
   success &= saveString(codecKey.c_str(), station.codec);
   success &= saveString(langKey.c_str(), station.language);
   success &= saveString(tagsKey.c_str(), station.tags);
@@ -177,6 +179,7 @@ bool FavouriteManager::get(int index, Station& station) {
   String uuidKey = makeKey("uuid", index);
   String nameKey = makeKey("name", index);
   String urlKey = makeKey("url", index);
+  String faviconKey = makeKey("favicon", index);
   String codecKey = makeKey("codec", index);
   String langKey = makeKey("lang", index);
   String tagsKey = makeKey("tags", index);
@@ -190,6 +193,7 @@ bool FavouriteManager::get(int index, Station& station) {
   station.stationUUID = preferences.getString(uuidKey.c_str(), "");
   station.name = preferences.getString(nameKey.c_str(), "");
   station.streamURL = preferences.getString(urlKey.c_str(), "");
+  station.favicon = preferences.getString(faviconKey.c_str(), "");
   station.codec = preferences.getString(codecKey.c_str(), "");
   station.language = preferences.getString(langKey.c_str(), "");
   station.tags = preferences.getString(tagsKey.c_str(), "");
@@ -225,6 +229,7 @@ bool FavouriteManager::remove(int index) {
     preferences.putString(("uuid" + suffix).c_str(), nextStation.stationUUID);
     preferences.putString(("name" + suffix).c_str(), nextStation.name);
     preferences.putString(("url" + suffix).c_str(), nextStation.streamURL);
+    preferences.putString(("favicon" + suffix).c_str(), nextStation.favicon);
     preferences.putString(("codec" + suffix).c_str(), nextStation.codec);
     preferences.putString(("lang" + suffix).c_str(), nextStation.language);
     preferences.putString(("tags" + suffix).c_str(), nextStation.tags);
@@ -237,6 +242,7 @@ bool FavouriteManager::remove(int index) {
   preferences.remove(("uuid" + suffix).c_str());
   preferences.remove(("name" + suffix).c_str());
   preferences.remove(("url" + suffix).c_str());
+  preferences.remove(("favicon" + suffix).c_str());
   preferences.remove(("codec" + suffix).c_str());
   preferences.remove(("lang" + suffix).c_str());
   preferences.remove(("tags" + suffix).c_str());

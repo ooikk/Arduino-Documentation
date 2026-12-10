@@ -2,15 +2,26 @@
 #include <WiFi.h>
 #include <WiFiClientSecure.h>
 #include <HTTPClient.h>
-#include <ArduinoJson.h>
 #include <vector>
+
 #include "Audio.h"
 #include "Station.h"
-
-
 #include "FavouriteManager.h"
+#include "RadioBrowser.h"
+#include "OnlineRadios.h"
+
 
 FavouriteManager favourites;
+RadioBrowser radioBrowser;
+OnlineRadios onlineRadios;
+
+enum RadioProvider {
+  PROVIDER_RADIO_BROWSER,
+  PROVIDER_ONLINE_RADIOS
+};
+
+RadioProvider activeProvider = PROVIDER_RADIO_BROWSER;
+
 
 // =====================================================
 // WiFi configuration
@@ -18,17 +29,6 @@ FavouriteManager favourites;
 
 const char* WIFI_SSID = "Nightingale_IoT";
 const char* WIFI_PASSWORD = "1122334455";
-
-// Radio Browser API mirrors.
-// Additional mirrors can be added as required.
-const char* API_HOSTS[] = {
-  "de1.api.radio-browser.info",
-  "de2.api.radio-browser.info",
-  "nl1.api.radio-browser.info"
-};
-
-const int API_HOST_COUNT =
-  sizeof(API_HOSTS) / sizeof(API_HOSTS[0]);
 
 
 
@@ -51,13 +51,10 @@ const unsigned long WIFI_RETRY_MAX = 30000;  // Maximum 30 seconds
 // =====================================================
 
 #define MAX_COUNTRIES 250
+#define MAX_ONLINE_COUNTRIES 250
+
 #define STATIONS_PER_PAGE 15
 
-struct Country {
-  String name;
-  String countryCode;
-  int stationCount;
-};
 
 /**  moved to Station.h
 struct Station {
@@ -74,8 +71,11 @@ struct Station {
 
 */
 
-Country countries[MAX_COUNTRIES];
+RadioCountry countries[MAX_COUNTRIES];
 int countryCount = 0;
+
+OnlineRadioCountry onlineCountries[MAX_ONLINE_COUNTRIES];
+int onlineCountryCount = 0;
 
 Station stations[STATIONS_PER_PAGE];
 int stationCount = 0;
@@ -90,6 +90,10 @@ bool hasNextPage = false;
 
 int displayedCountryIndices[MAX_COUNTRIES];
 int displayedCountryCount = 0;
+
+int onlineDisplayedCountryIndices[MAX_ONLINE_COUNTRIES];
+int onlineDisplayedCountryCount = 0;
+
 int getCountryContinent(const String& countryCode);
 
 // Save for WiFi recovery
@@ -116,8 +120,66 @@ void audioInfo(Audio::msg_t m) {
   Serial.printf("[AUDIO] %s: %s\n", m.s, m.msg);
 }
 
+/*
+void testOnlineRadiosCountries() {
 
+  std::vector<OnlineRadioCountry> result;
 
+  if (!onlineRadios.getCountries(result)) {
+    Serial.println("[TEST] Failed to retrieve OnlineRadios countries.");
+    return;
+  }
+
+  Serial.println("\n========== ONLINERADIOS COUNTRIES ==========");
+
+  for (int i = 0; i < result.size(); i++) {
+
+    Serial.printf("%3d. %-30s [%s] Stations: %d\n",
+                  i + 1,
+                  result[i].name.c_str(),
+                  result[i].countryCode.c_str(),
+                  result[i].stationCount);
+  }
+
+  Serial.printf("\nTotal countries: %d\n", result.size());
+  Serial.println("============================================");
+}
+
+*/
+
+void toggleRadioProvider() {
+
+  if (activeProvider == PROVIDER_RADIO_BROWSER) {
+    activeProvider = PROVIDER_ONLINE_RADIOS;
+  } else {
+    activeProvider = PROVIDER_RADIO_BROWSER;
+  }
+
+  // Reset country and station browsing state.
+  selectedCountry = "";
+  selectedCountryCode = "";
+  stationNameFilter = "";
+
+  currentOffset = 0;
+  selectedCountryTotalStations = 0;
+  hasNextPage = false;
+
+  stationCount = 0;
+
+  // Require a fresh country listing for the new provider.
+  displayedCountryCount = 0;
+  onlineDisplayedCountryCount = 0;
+
+  Serial.print("\nProvider switched to: ");
+
+  if (activeProvider == PROVIDER_RADIO_BROWSER) {
+    Serial.println("Radio Browser");
+  } else {
+    Serial.println("OnlineRadios");
+  }
+
+  Serial.println("Enter c to list countries.");
+}
 
 // =====================================================
 // Resolve HTTP redirect before audio playback
@@ -331,248 +393,74 @@ void playFavourite(int number) {
   stationCount = savedStationCount;
 }
 
-// =====================================================
-// URL encoding
-// =====================================================
-
-String urlEncode(const String& input) {
-  String encoded = "";
-
-  const char hex[] = "0123456789ABCDEF";
-
-  for (size_t i = 0; i < input.length(); i++) {
-    uint8_t c = (uint8_t)input[i];
-
-    if ((c >= 'A' && c <= 'Z') || (c >= 'a' && c <= 'z') || (c >= '0' && c <= '9') || c == '-' || c == '_' || c == '.' || c == '~') {
-      encoded += (char)c;
-    } else {
-      encoded += '%';
-      encoded += hex[c >> 4];
-      encoded += hex[c & 0x0F];
-    }
-  }
-
-  return encoded;
-}
-
-// =====================================================
-// Radio Browser API request
-// =====================================================
-
-
-bool getApiData(const String& path, JsonDocument& doc) {
-
-  for (int server = 0; server < API_HOST_COUNT; server++) {
-
-    String url = "https://";
-    url += API_HOSTS[server];
-    url += path;
-
-    Serial.printf("\nConnecting to %s\n",
-                  API_HOSTS[server]);
-
-    WiFiClientSecure tlsClient;
-    tlsClient.useBuiltinCACertBundle();
-
-    HTTPClient http;
-
-    http.setTimeout(20000);
-    http.setConnectTimeout(10000);
-    http.setUserAgent("ESP32-S3-Internet-Radio/0.1");
-
-    // Use HTTP/1.0 to avoid chunked-transfer
-    // complications when parsing the response.
-    http.useHTTP10(true);
-
-    if (!http.begin(tlsClient, url)) {
-      Serial.println("HTTP begin failed");
-      continue;
-    }
-
-    int httpCode = http.GET();
-
-
-    Serial.printf("HTTP response code: %d\n", httpCode);
-
-    if (httpCode == HTTP_CODE_OK) {
-
-      int contentLength = http.getSize();
-
-      Serial.printf("Content-Length: %d bytes\n",
-                    contentLength);
-
-      // Read the complete HTTP response body first.
-      String payload = http.getString();
-
-      Serial.printf("Received: %d bytes\n",
-                    payload.length());
-
-      http.end();
-
-      if (payload.length() == 0) {
-        Serial.println("Empty HTTP response");
-        continue;
-      }
-
-      doc.clear();
-
-      // Parse the complete response from memory.
-      DeserializationError error =
-        deserializeJson(doc, payload);
-
-      if (!error) {
-        Serial.println("JSON parsing successful");
-        return true;
-      }
-
-      Serial.print("JSON error: ");
-      Serial.println(error.c_str());
-
-      Serial.println("Response beginning:");
-
-      Serial.println(payload.substring(
-        0, min((int)payload.length(), 300)));
-
-      Serial.println("Response ending:");
-
-      int start = max(0, (int)payload.length() - 150);
-      Serial.println(payload.substring(start));
-
-    } else {
-
-      Serial.printf("HTTP request failed: %s\n",
-                    http.errorToString(httpCode).c_str());
-
-      http.end();
-    }
-  }
-
-  Serial.println("All API servers failed.");
-  return false;
-}
-
-
-// =====================================================
-// Country ISO code to continent mapping
-// =====================================================
-
-int getCountryContinent(const String& countryCode) {
-
-  String code = countryCode;
-  code.trim();
-  code.toUpperCase();
-
-  // -----------------------------------------
-  // Asia = 1
-  // -----------------------------------------
-
-  static const char* const asiaCodes[] = {
-    "AF", "AM", "AZ", "BH", "BD", "BT", "BN",
-    "KH", "CN", "GE", "HK", "IN", "ID", "IR",
-    "IQ", "IL", "JP", "JO", "KZ", "KW", "KG",
-    "LA", "LB", "MO", "MY", "MV", "MN", "MM",
-    "NP", "KP", "OM", "PK", "PS", "PH", "QA",
-    "SA", "SG", "KR", "LK", "SY", "TW", "TJ",
-    "TH", "TL", "TR", "TM", "AE", "UZ", "VN",
-    "YE"
-  };
-
-  for (const char* item : asiaCodes) {
-    if (code == item) return 1;
-  }
-
-  // -----------------------------------------
-  // Europe = 2
-  // -----------------------------------------
-
-  static const char* const europeCodes[] = {
-    "AD", "AL", "AT", "AX", "BA", "BE", "BG",
-    "BY", "CH", "CY", "CZ", "DE", "DK", "EE",
-    "ES", "FI", "FO", "FR", "GB", "GG", "GI",
-    "GR", "HR", "HU", "IE", "IM", "IS", "IT",
-    "JE", "LI", "LT", "LU", "LV", "MC", "MD",
-    "ME", "MK", "MT", "NL", "NO", "PL", "PT",
-    "RO", "RS", "RU", "SE", "SI", "SK", "SM",
-    "UA", "VA", "XK"
-  };
-
-  for (const char* item : europeCodes) {
-    if (code == item) return 2;
-  }
-
-  // -----------------------------------------
-  // Africa = 3
-  // -----------------------------------------
-
-  static const char* const africaCodes[] = {
-    "AO", "BF", "BI", "BJ", "BW", "CD", "CF",
-    "CG", "CI", "CM", "CV", "DJ", "DZ", "EG",
-    "ER", "ET", "GA", "GH", "GM", "GN", "GQ",
-    "GW", "KE", "KM", "LR", "LS", "LY", "MA",
-    "MG", "ML", "MR", "MU", "MW", "MZ", "NA",
-    "NE", "NG", "RW", "SC", "SD", "SN", "SL",
-    "SO", "SS", "ST", "SZ", "TD", "TG", "TN",
-    "TZ", "UG", "ZA", "ZM", "ZW"
-  };
-
-  for (const char* item : africaCodes) {
-    if (code == item) return 3;
-  }
-
-  // -----------------------------------------
-  // North America = 4
-  // Includes Central America and the Caribbean
-  // -----------------------------------------
-
-  static const char* const northAmericaCodes[] = {
-    "AG", "AI", "AW", "BB", "BL", "BM", "BQ",
-    "BS", "BZ", "CA", "CR", "CU", "CW", "DM",
-    "DO", "GD", "GL", "GP", "GT", "HN", "HT",
-    "JM", "KN", "KY", "LC", "MF", "MQ", "MS",
-    "MX", "NI", "PA", "PM", "PR", "SV", "SX",
-    "TC", "TT", "US", "VC", "VG", "VI"
-  };
-
-  for (const char* item : northAmericaCodes) {
-    if (code == item) return 4;
-  }
-
-  // -----------------------------------------
-  // South America = 5
-  // -----------------------------------------
-
-  static const char* const southAmericaCodes[] = {
-    "AR", "BO", "BR", "CL", "CO", "EC", "FK",
-    "GF", "GY", "PE", "PY", "SR", "UY", "VE"
-  };
-
-  for (const char* item : southAmericaCodes) {
-    if (code == item) return 5;
-  }
-
-  // -----------------------------------------
-  // Oceania = 6
-  // -----------------------------------------
-
-  static const char* const oceaniaCodes[] = {
-    "AS", "AU", "CC", "CK", "CX", "FJ", "FM",
-    "GU", "HM", "KI", "MH", "MP", "NC", "NF",
-    "NR", "NU", "NZ", "PF", "PG", "PW", "SB",
-    "TK", "TO", "TV", "UM", "VU", "WF", "WS"
-  };
-
-  for (const char* item : oceaniaCodes) {
-    if (code == item) return 6;
-  }
-
-  // Country code not found in our mapping.
-  return 0;
-}
 
 
 // =====================================================
 // Retrieve country list
 // =====================================================
+
+// =====================================================
+// Retrieve and display OnlineRadios countries
+// =====================================================
+
+void listOnlineRadioCountries(int continent = 0) {
+
+  // Reset previous country selection and pagination.
+  selectedCountry = "";
+  selectedCountryCode = "";
+  currentOffset = 0;
+  stationNameFilter = "";
+
+  selectedCountryTotalStations = 0;
+  hasNextPage = false;
+
+  stationCount = 0;
+
+  onlineCountryCount = 0;
+  onlineDisplayedCountryCount = 0;
+
+  std::vector<OnlineRadioCountry> result;
+
+  if (!onlineRadios.getCountries(result)) {
+    Serial.println("[OnlineRadios] Unable to retrieve countries.");
+    return;
+  }
+
+  // Copy provider results into the application array.
+  for (const OnlineRadioCountry& country : result) {
+
+    if (onlineCountryCount >= MAX_ONLINE_COUNTRIES) {
+      break;
+    }
+
+    onlineCountries[onlineCountryCount] = country;
+    onlineCountryCount++;
+  }
+
+  Serial.println("\n========== ONLINERADIOS COUNTRIES ==========");
+
+  for (int i = 0; i < onlineCountryCount; i++) {
+
+    if (continent == 0 || radioBrowser.getCountryContinent(onlineCountries[i].countryCode) == continent) {
+
+      onlineDisplayedCountryIndices[onlineDisplayedCountryCount] = i;
+      onlineDisplayedCountryCount++;
+
+      Serial.printf("%3d. %-30s [%s] Stations: %d\n",
+                    onlineDisplayedCountryCount,
+                    onlineCountries[i].name.c_str(),
+                    onlineCountries[i].countryCode.c_str(),
+                    onlineCountries[i].stationCount);
+    }
+  }
+
+  Serial.printf("\nCountries displayed: %d\n",
+                onlineDisplayedCountryCount);
+
+  Serial.println("============================================");
+  Serial.println("Enter: s <number> to select a country");
+}
+
 
 void listCountries(int continent = 0) {
 
@@ -585,67 +473,37 @@ void listCountries(int continent = 0) {
   selectedCountryTotalStations = 0;
   hasNextPage = false;
 
-  // Reset the country list.
   countryCount = 0;
   stationCount = 0;
   displayedCountryCount = 0;
 
-  Serial.println("\nRetrieving country list...");
+  std::vector<RadioCountry> result;
 
-  JsonDocument doc;
-
-  String path =
-    "/json/countries?order=name&hidebroken=true&limit=250&offset=0";
-
-  if (!getApiData(path, doc)) {
+  if (!radioBrowser.getCountries(result)) {
+    Serial.println("Unable to retrieve countries.");
     return;
   }
 
-  JsonArray array = doc.as<JsonArray>();
-
-  if (array.isNull()) {
-    Serial.println("Invalid country API response: expected JSON array.");
-    return;
-  }
-  countryCount = 0;
-
-  for (JsonObject item : array) {
+  // Copy provider results into the existing application array.
+  for (const RadioCountry& country : result) {
 
     if (countryCount >= MAX_COUNTRIES) {
       break;
     }
 
-    String name = item["name"] | "";
-    String code = item["iso_3166_1"] | "";
-
-    name.trim();
-    code.trim();
-
-    if (name.length() == 0 || code.length() != 2) {
-      continue;
-    }
-
-    countries[countryCount].name = name;
-    countries[countryCount].countryCode = code;
-
-    countries[countryCount].stationCount =
-      item["stationcount"] | 0;
-
+    countries[countryCount] = country;
     countryCount++;
   }
 
-  Serial.printf("\nCountries retrieved: %d\n",
-                countryCount);
+  Serial.printf("\nCountries retrieved: %d\n", countryCount);
 
   Serial.println("\n========== COUNTRY LIST ==========");
 
-  // Display all countries or filter by continent.
   for (int i = 0; i < countryCount; i++) {
 
-    if (continent == 0 || getCountryContinent(countries[i].countryCode) == continent) {
+    if (continent == 0 || radioBrowser.getCountryContinent(countries[i].countryCode) == continent) {
 
       displayedCountryIndices[displayedCountryCount] = i;
-
       displayedCountryCount++;
 
       Serial.printf("%3d. %-30s [%s] Stations: %d\n",
@@ -670,7 +528,6 @@ void listCountries(int continent = 0) {
 
 void listStations() {
 
-  // Clear previous station records.
   stationCount = 0;
   hasNextPage = false;
 
@@ -679,7 +536,6 @@ void listStations() {
     return;
   }
 
-  // Validate ISO country code.
   if (selectedCountryCode.length() != 2) {
     Serial.println("Invalid ISO country code.");
     return;
@@ -693,222 +549,48 @@ void listStations() {
                   stationNameFilter.c_str());
   }
 
-  // Temporary storage for combined search results.
-  std::vector<Station> combinedStations;
+  // Retrieve the requested page from Radio Browser.
+  // Retrieve the requested page from the active provider.
+  std::vector<Station> result;
 
-  // -----------------------------------------
-  // Helper lambda to retrieve and parse JSON.
-  // -----------------------------------------
+  bool success = false;
 
-  auto fetchStations = [&](const String& path) -> bool {
-    JsonDocument doc;
+  if (activeProvider == PROVIDER_RADIO_BROWSER) {
 
-    if (!getApiData(path, doc)) {
-      return false;
-    }
-
-    JsonArray array = doc.as<JsonArray>();
-    if (array.isNull()) {
-      Serial.println("Invalid station API response: expected JSON array.");
-      return false;
-    }
-    for (JsonObject station : array) {
-
-      Station current;
-
-      current.stationUUID =
-        station["stationuuid"] | "";
-
-      current.name =
-        station["name"] | "Unknown";
-
-      current.streamURL =
-        station["url_resolved"] | "";
-
-      // Fallback to original URL if resolved URL is empty.
-      if (current.streamURL.length() == 0) {
-        current.streamURL =
-          station["url"] | "";
-      }
-
-      current.codec =
-        station["codec"] | "Unknown";
-
-      current.language =
-        station["language"] | "";
-
-      current.tags =
-        station["tags"] | "";
-
-      current.bitrate =
-        station["bitrate"] | 0;
-
-      current.online =
-        (station["lastcheckok"] | 0) == 1;
-
-      // Ignore records without a UUID.
-      if (current.stationUUID.length() == 0) {
-        continue;
-      }
-
-      // Check whether this station already exists.
-      bool duplicate = false;
-
-      for (const Station& existing : combinedStations) {
-
-        if (existing.stationUUID == current.stationUUID) {
-          duplicate = true;
-          break;
-        }
-      }
-
-      // Add only unique stations.
-      if (!duplicate) {
-        combinedStations.push_back(current);
-      }
-    }
-
-    return true;
-  };
-
-
-  // -----------------------------------------
-  // CASE 1: No search filter.
-  // Use the original single API request.
-  // -----------------------------------------
-
-  if (stationNameFilter.length() == 0) {
-
-    String path = "/json/stations/search?countrycode=";
-    path += selectedCountryCode;
-
-    path += "&hidebroken=true";
-    path += "&order=votes&reverse=true";
-    path += "&limit=" + String(STATIONS_PER_PAGE + 1);
-    path += "&offset=" + String(currentOffset);
-
-    if (!fetchStations(path)) {
-      return;
-    }
-
-  }
-
-  // -----------------------------------------
-  // CASE 2: Search by name OR genre/tag OR language.
-  // -----------------------------------------
-
-  else {
-
-    // Fetch enough records for the requested page.
-    int fetchLimit = currentOffset + STATIONS_PER_PAGE + 1;
-
-    // API call 1: Search station name.
-    String namePath = "/json/stations/search?countrycode=";
-    namePath += selectedCountryCode;
-
-    namePath += "&name=";
-    namePath += urlEncode(stationNameFilter);
-
-    namePath += "&hidebroken=true";
-    namePath += "&order=votes&reverse=true";
-    namePath += "&limit=" + String(fetchLimit);
-    namePath += "&offset=0";
-
-    Serial.println("Searching station names...");
-
-    bool nameOK = fetchStations(namePath);
-
-
-    // API call 2: Search genre and tags.
-    String tagPath = "/json/stations/search?countrycode=";
-    tagPath += selectedCountryCode;
-
-    tagPath += "&tag=";
-    tagPath += urlEncode(stationNameFilter);
-
-    tagPath += "&hidebroken=true";
-    tagPath += "&order=votes&reverse=true";
-    tagPath += "&limit=" + String(fetchLimit);
-    tagPath += "&offset=0";
-
-    Serial.println("Searching station genres/tags...");
-
-    bool tagOK = fetchStations(tagPath);
-
-
-    // API call 3: Search station language.
-    String languagePath = "/json/stations/search?countrycode=";
-    languagePath += selectedCountryCode;
-
-    languagePath += "&language=";
-    languagePath += urlEncode(stationNameFilter);
-
-    languagePath += "&hidebroken=true";
-    languagePath += "&order=votes&reverse=true";
-    languagePath += "&limit=" + String(fetchLimit);
-    languagePath += "&offset=0";
-
-    Serial.println("Searching station languages...");
-
-    bool languageOK = fetchStations(languagePath);
-
-
-    // Continue only if all three API requests succeeded.
-    if (!nameOK || !tagOK || !languageOK) {
-      Serial.println("Station search incomplete: an API request failed.");
-      return;
-    }
-  }
-
-
-
-  // -----------------------------------------
-  // Copy combined results into stations[].
-  // -----------------------------------------
-
-  int totalResults = combinedStations.size();
-
-  // For normal listing, the API has already applied
-  // currentOffset. Therefore, start at index 0.
-  //
-  // For filtered searches, both API requests start
-  // at offset 0. Therefore, skip currentOffset here.
-
-  int startIndex = 0;
-
-  if (stationNameFilter.length() > 0) {
-    startIndex = currentOffset;
-  }
-
-  if (startIndex < totalResults) {
-
-    for (int i = startIndex;
-         i < totalResults && stationCount < STATIONS_PER_PAGE;
-         i++) {
-
-      stations[stationCount] = combinedStations[i];
-      stationCount++;
-    }
-  }
-
-
-  // Determine whether another page is available.
-
-  if (stationNameFilter.length() > 0) {
-
-    // Filtered search:
-    // combinedStations contains results from both API requests.
-    hasNextPage =
-      totalResults > (currentOffset + STATIONS_PER_PAGE);
+    success = radioBrowser.getStations(
+      selectedCountryCode,
+      stationNameFilter,
+      currentOffset,
+      STATIONS_PER_PAGE,
+      result,
+      hasNextPage);
 
   } else {
 
-    // Normal listing:
-    // API returns 16 records, but only 15 are displayed.
-    hasNextPage =
-      totalResults > STATIONS_PER_PAGE;
+    success = onlineRadios.getStations(
+      selectedCountryCode,
+      stationNameFilter,
+      currentOffset,
+      STATIONS_PER_PAGE,
+      result,
+      hasNextPage);
   }
 
+  if (!success) {
+    Serial.println("Unable to retrieve stations.");
+    return;
+  }
+
+  // Copy provider results into the existing application array.
+  for (const Station& station : result) {
+
+    if (stationCount >= STATIONS_PER_PAGE) {
+      break;
+    }
+
+    stations[stationCount] = station;
+    stationCount++;
+  }
 
   // -----------------------------------------
   // Display stored station records.
@@ -937,6 +619,9 @@ void listStations() {
 
     Serial.printf("    url: %s\n",
                   stations[i].streamURL.c_str());
+
+    Serial.printf("    Favicon: %s\n",
+                  stations[i].favicon.c_str());
   }
 
   if (stationCount == 0) {
@@ -956,27 +641,45 @@ void listStations() {
 }
 
 
-
 // =====================================================
 // Select country
 // =====================================================
 
+
 void selectCountry(int number) {
 
-  if (number < 1 || number > displayedCountryCount) {
-    Serial.println("Invalid country number.");
-    return;
+  if (activeProvider == PROVIDER_RADIO_BROWSER) {
+
+    if (number < 1 || number > displayedCountryCount) {
+      Serial.println("Invalid country number.");
+      return;
+    }
+
+    int index = displayedCountryIndices[number - 1];
+
+    selectedCountry = countries[index].name;
+    selectedCountryCode = countries[index].countryCode;
+    selectedCountryTotalStations = countries[index].stationCount;
+
+  } else {
+
+    if (number < 1 || number > onlineDisplayedCountryCount) {
+      Serial.println("Invalid country number.");
+      return;
+    }
+
+    int index = onlineDisplayedCountryIndices[number - 1];
+
+    selectedCountry = onlineCountries[index].name;
+    selectedCountryCode = onlineCountries[index].countryCode;
+    selectedCountryTotalStations = onlineCountries[index].stationCount;
   }
 
-  int index = displayedCountryIndices[number - 1];
-
-  // Save total station count for the selected country.
-  selectedCountry = countries[index].name;
-  selectedCountryCode = countries[index].countryCode;
+  Serial.printf("\nSelected country: %s [%s]\n",
+                selectedCountry.c_str(),
+                selectedCountryCode.c_str());
 
   stationNameFilter = "";
-
-  selectedCountryTotalStations = countries[index].stationCount;
 
   currentOffset = 0;
   hasNextPage = false;
@@ -994,7 +697,15 @@ void printHelp() {
   Serial.println();
   Serial.println(F("========== ESP32 Internet Radio =========="));
 
-  Serial.println(F("\n[Radio Browser]"));
+  //  Serial.println(F("\n[Radio Browser]"));
+  Serial.print(F("\nCurrent provider: "));
+
+  if (activeProvider == PROVIDER_RADIO_BROWSER) {
+    Serial.println(F("Radio Browser"));
+  } else {
+    Serial.println(F("OnlineRadios"));
+  }
+  Serial.println(F("  r                 - Toggle radio provider"));
   Serial.println(F("  c                 - List all countries"));
   Serial.println(F("  c <1-6>           - List countries by continent"));
   Serial.println(F("                    - Asia, Europe, Africa, North America, South America, Oceania"));
@@ -1129,6 +840,8 @@ void processCommand(String command) {
 
               Serial.printf("    URL: %s\n",
                             favourite.streamURL.c_str());
+              Serial.printf("    Favicon: %s\n",
+                            favourite.favicon.c_str());
             } else {
               Serial.printf("%2d. [Failed to retrieve favourite]\n", i + 1);
             }
@@ -1202,8 +915,12 @@ void processCommand(String command) {
           Serial.println("Invalid continent. Enter c or c 1-6.");
           break;
         }
-
-        listCountries(continent);
+        if (activeProvider == PROVIDER_RADIO_BROWSER) {
+          listCountries(continent);
+        } else {
+          listOnlineRadioCountries(continent);
+        }
+        //listCountries(continent);
         break;
       }
 
@@ -1362,6 +1079,10 @@ void processCommand(String command) {
         break;
       }
 
+    case 'r':
+      toggleRadioProvider();
+      break;
+
       // END: Audio play back commands
 
     case '?':
@@ -1506,6 +1227,10 @@ void setup() {
 
   Serial.print("IP address: ");
   Serial.println(WiFi.localIP());
+
+
+  //testOnlineRadiosCountries();
+
 
   // BEGIN: Initialize Audio
   Audio::audio_info_callback = audioInfo;
