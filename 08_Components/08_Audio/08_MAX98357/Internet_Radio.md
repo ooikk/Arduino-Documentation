@@ -1,5 +1,5 @@
 # ESP32-S3 Internet Radio
-## Consolidated Technical Documentation
+## Technical Documentation
 
 **Implementation basis:** Current project source files, including the main sketch, both provider adapters, the shared station model and the Favourite Manager.
 
