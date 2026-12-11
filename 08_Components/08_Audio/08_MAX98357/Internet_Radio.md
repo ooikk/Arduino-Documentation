@@ -754,7 +754,7 @@ The code performs the following operations:
 
 The resulting URL is:
 
-```http
+```https
 https://ls-hw-ot.qtfm.cn/live/20500149/64k/segment.aac
 ```
 
