@@ -702,15 +702,19 @@ Consequently, a segment URL could be constructed using the wrong hostname/path c
 
 ## 3. Code Modification
 
-A small modification was made to the library's `Audio.cpp` file, inside `Audio::accomplish_m3u8_url()`.
+A small modification was made to the library's `Audio.cpp` file, inside:
+
+```cpp
+uint16_t Audio::accomplish_m3u8_url()
+```
 
 The new code was inserted after the current playlist host had been copied into the temporary URL buffer:
 
 ```cpp
-        if (!m_linesWithURL[i].starts_with("http")) { //  playlist:   http://station.com/aaa/bbb/xxx.m3u8
-                                                      //  chunklist:  http://station.com/aaa/bbb/ddd.aac
-                                                      //  result:     http://station.com/aaa/bbb/ddd.aac
-            tmp = m_m3u8_host;
+if (!m_linesWithURL[i].starts_with("http")) { //  playlist:   http://station.com/aaa/bbb/xxx.m3u8
+                                              //  chunklist:  http://station.com/aaa/bbb/ddd.aac
+                                              //  result:     http://station.com/aaa/bbb/ddd.aac
+   tmp = m_m3u8_host;
 ```
 
 Insert the following block immediately after that statement and before the existing relative-URL handling:
