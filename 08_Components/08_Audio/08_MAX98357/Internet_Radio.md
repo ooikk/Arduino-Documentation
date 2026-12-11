@@ -655,3 +655,176 @@ OnlineRadios requires attribution with a visible link to its service when using 
 The current ESP32-S3 Internet Radio is a provider-independent application at the station-model and playback layers. Radio Browser and OnlineRadios each implement their own API adapter and translate directory records into the shared `Station` structure. The main sketch handles provider selection, country and station browsing, search, pagination, playback, Serial commands and Wi-Fi recovery. The Favourite Manager stores station details in NVS so favourites survive resets and power cycles.
 
 Stage 6 can add a display and physical controls without replacing the provider adapters or audio playback implementation.
+
+---
+
+# Fixing Protocol-Relative HLS Segment URLs in ESP32-audioI2S
+
+## 1. Background
+
+During testing of the ESP32-S3 Internet Radio, the Qingting FM HLS station below could not play correctly:
+
+HLS playlist URL: <https://ls-hw.qtfm.cn/live/20500149/64k.m3u8?format=aac>
+
+The playlist was retrieved successfully, but its audio segment URLs used a format that the installed ESP32-audioI2S library did not handle correctly.
+
+An example of a segment URL returned by the playlist was:
+
+```txt
+//ls-hw-ot.qtfm.cn/live/20500149/64k/....aac
+```
+
+This URL format is known as a **protocol-relative URL** or **network-path reference**. Unlike a complete URL, it does not specify the protocol (`http` or `https`). The client is expected to reuse the protocol of the playlist URL.
+
+For this particular playlist, the correct segment URL should be:
+
+```txt
+https://ls-hw-ot.qtfm.cn/live/20500149/64k/....aac
+```
+
+
+## 2. Root Cause
+
+The ESP32-audioI2S library processes the URLs contained in an HLS playlist in the function `Audio::accomplish_m3u8_url()`.
+
+The original URL-resolution logic handles common URL formats, including:
+
+| URL format | Example | Meaning |
+|---|---|---|
+| Absolute URL | `https://host.com/audio.aac` | Complete URL with protocol and hostname |
+| Root-relative URL | `/audio/segment.aac` | Path relative to the current hostname |
+| Relative URL | `segment.aac` | Path relative to the playlist location |
+| Protocol-relative URL | `//other-host.com/audio.aac` | New hostname, reusing the current protocol |
+
+The original implementation did not correctly distinguish a protocol-relative URL beginning with `//` from a root-relative URL beginning with `/`.
+
+Consequently, a segment URL could be constructed using the wrong hostname/path combination, preventing the library from retrieving the actual audio segment.
+
+## 3. Code Modification
+
+A small modification was made to the library's `Audio.cpp` file, inside `Audio::accomplish_m3u8_url()`.
+
+The new code was inserted after the current playlist host had been copied into the temporary URL buffer:
+
+```cpp
+        if (!m_linesWithURL[i].starts_with("http")) { //  playlist:   http://station.com/aaa/bbb/xxx.m3u8
+                                                      //  chunklist:  http://station.com/aaa/bbb/ddd.aac
+                                                      //  result:     http://station.com/aaa/bbb/ddd.aac
+            tmp = m_m3u8_host;
+```
+
+Insert the following block immediately after that statement and before the existing relative-URL handling:
+
+```cpp
+// Handle protocol-relative URLs: //other-host/path/file.aac
+if (m_linesWithURL[i].starts_with("//")) {
+    int idx = tmp.index_of(':');
+    if (idx >= 0) {
+        tmp[idx + 1] = '\0';
+        tmp.append(m_linesWithURL[i].get());
+        m_linesWithURL[i].clone_from(tmp);
+    }
+    continue;
+}
+```
+
+The original URL-resolution code following this new block remains unchanged.
+
+## 4. How the Fix Works
+
+The fix uses the protocol from the original playlist URL and combines it with the hostname and path from the protocol-relative segment URL.
+
+For example:
+
+- Original playlist host: `https://ls-hw.qtfm.cn`
+- Segment URL from playlist: `//ls-hw-ot.qtfm.cn/live/20500149/64k/segment.aac`
+
+The code performs the following operations:
+
+1. `tmp` initially contains the playlist host, such as `https://ls-hw.qtfm.cn`.
+2. `index_of(':')` locates the colon after the protocol name.
+3. `tmp[idx + 1] = '\0'` terminates the string immediately after the colon. This retains `https:` and removes the original hostname.
+4. `tmp.append(...)` appends the protocol-relative segment URL.
+5. `clone_from(tmp)` replaces the original segment URL with the completed URL.
+6. `continue` skips the original relative-URL processing for this entry.
+
+The resulting URL is:
+
+```http
+https://ls-hw-ot.qtfm.cn/live/20500149/64k/segment.aac
+```
+
+
+The protocol is preserved from the playlist, while the segment hostname is taken from the playlist entry.
+
+## 5. Test Results
+
+The modification was tested using the Qingting FM HLS station.
+
+Test playlist: <https://ls-hw.qtfm.cn/live/20500149/64k.m3u8?format=aac>
+
+The following results were observed:
+
+| Test item | Result |
+|---|---|
+| Retrieve HLS playlist | Successful |
+| Detect protocol-relative segment URL | Successful |
+| Construct correct segment hostname | Successful |
+| Retrieve AAC audio segment | Successful |
+| Initialize AAC decoder | Successful |
+| Detect ADTS audio format | Successful |
+| Detect stereo audio | Successful |
+| Audio sample rate | 44,100 Hz |
+| Audio bit depth reported | 16 bit |
+| Audio buffer begins filling | Successful |
+| Audible playback | Successful |
+
+The audio buffer reached approximately 25.4% during the test, and the reported bitrate was approximately 65.5 kbps.
+
+These results confirm that the URL-resolution modification corrected the HLS segment retrieval problem for this station.
+
+## 6. Impact on Other URL Formats
+
+The modification is deliberately limited to URLs beginning with `//`.
+
+The existing library code continues to handle other URL formats:
+
+- Complete absolute URLs such as `https://host.com/segment.aac`.
+- Root-relative URLs such as `/audio/segment.aac`.
+- Ordinary relative URLs such as `segment.aac`.
+
+No changes were made to the existing handling of these URL formats.
+
+The fix also does not modify the AAC decoder, MP3 decoder, I²S configuration, amplifier interface, or audio buffer implementation.
+
+## 7. Important Maintenance Note
+
+This is a local modification to the installed ESP32-audioI2S library, rather than a change to the Internet Radio application code.
+
+When updating or reinstalling the library, the modified `Audio.cpp` file may be overwritten. Keep a separate backup of the modified code and reapply the change if a future library version has not incorporated equivalent protocol-relative URL handling.
+
+The patch should also be revalidated after a library update because the internal URL-resolution implementation may change.
+
+## 8. Separate Issue: Qingting FM MP3 Stream
+
+This HLS modification addresses playlist segment URL resolution only.
+
+It does not resolve the separate connection issue encountered with the following MP3 station:
+
+```http
+https://lhttp.qingting.fm/live/4804/64k.mp3
+```
+
+That test established TLS successfully, but the audio library closed and retried the web stream before reaching MP3 decoder initialization.
+
+The MP3 issue is therefore separate from the protocol-relative HLS URL problem. The successful HLS fix should be retained regardless of the outcome of the MP3 investigation.
+
+## 9. Conclusion
+
+The original problem was caused by the library's handling of protocol-relative URLs in HLS playlists.
+
+A small and targeted modification to `Audio::accomplish_m3u8_url()` now converts these URLs into complete URLs by retaining the playlist protocol and using the segment's specified hostname.
+
+Testing confirmed successful AAC segment retrieval, decoder initialization, and audio playback.
+
+This modification is a verified fix for the tested Qingting FM HLS station and should be retained in the ESP32-S3 Internet Radio project.
