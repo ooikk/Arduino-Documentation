@@ -670,7 +670,7 @@ The playlist was retrieved successfully, but its audio segment URLs used a forma
 
 An example of a segment URL returned by the playlist was:
 
-```txt
+```https
 //ls-hw-ot.qtfm.cn/live/20500149/64k/....aac
 ```
 
@@ -678,7 +678,7 @@ This URL format is known as a **protocol-relative URL** or **network-path refere
 
 For this particular playlist, the correct segment URL should be:
 
-```txt
+```https
 https://ls-hw-ot.qtfm.cn/live/20500149/64k/....aac
 ```
 
@@ -815,7 +815,7 @@ This HLS modification addresses playlist segment URL resolution only.
 
 It does not resolve the separate connection issue encountered with the following MP3 station:
 
-```http
+```https
 https://lhttp.qingting.fm/live/4804/64k.mp3
 ```
 
