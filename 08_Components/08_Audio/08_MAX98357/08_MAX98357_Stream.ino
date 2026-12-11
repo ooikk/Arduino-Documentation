@@ -2,9 +2,9 @@
 #include "WiFi.h"
 #include "Audio.h"
 
-#define I2S_BCLK  5
-#define I2S_LRC   6
-#define I2S_DOUT  4
+#define I2S_BCLK 5
+#define I2S_LRC 6
+#define I2S_DOUT 4
 
 const char* ssid = "Nightingale_IoT";
 const char* password = "1122334455";
@@ -18,39 +18,45 @@ const char* password = "1122334455";
 #define URL "https://28103.live.streamtheworld.com/988_FMAAC.aac"
 //#define URL "http://playerservices.streamtheworld.com/api/livestream-redirect/883JIAAAC.aac"
 
+
+
 Audio audio;
+
+void audioInfo(Audio::msg_t m) {
+  Serial.printf("[AUDIO] %s: %s\n", m.s, m.msg);
+}
+
 
 void setup() {
 
-    Serial.begin(115200);
+  Serial.begin(115200);
 
-    WiFi.begin(ssid, password);
+  WiFi.begin(ssid, password);
 
-    while (WiFi.status() != WL_CONNECTED) {
-        delay(500);
-        Serial.print(".");
-    }
+  while (WiFi.status() != WL_CONNECTED) {
+    delay(500);
+    Serial.print(".");
+  }
 
-    Serial.println("\nWiFi Connected");
+  Serial.println("\nWiFi Connected");
 
-    audio.setPinout(
-        I2S_BCLK,
-        I2S_LRC,
-        I2S_DOUT
-    );
+  audio.setPinout(
+    I2S_BCLK,
+    I2S_LRC,
+    I2S_DOUT);
 
-    audio.setVolume(17); // // default 0...21
+  audio.setVolume(17);  // default 0...21
+  Audio::audio_info_callback = audioInfo;
 
-    audio.connecttohost(
-        URL
-    );
-    Serial.print("Streaming from:");
-    Serial.println(URL);
 
+  bool result = audio.connecttohost(URL);
+
+
+  Serial.print("Streaming from:");
+  Serial.println(URL);
 }
 
 void loop() {
 
-    audio.loop();
-
+  audio.loop();
 }

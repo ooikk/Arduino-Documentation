@@ -344,9 +344,19 @@ void playStation(int number) {
   // Save the URL for Wi-Fi recovery.
   currentStationURL = playbackURL;
 
+
+// kkooi
+Serial.println("[DEBUG] About to call connecttohost()");
+// kkooi
+
   // Connect to the selected stream URL.
   bool result = audio.connecttohost(
     playbackURL.c_str());
+
+// kkooi
+Serial.printf("[DEBUG] connecttohost() returned: %s\n",
+              result ? "true" : "false");
+// kkooi
 
   if (result) {
 
@@ -725,7 +735,7 @@ void printHelp() {
   Serial.println(F("  v add <n>   -> Add station number <n> to favourites"));
   Serial.println(F("  v remove <n> -> Remove favourite number <n>"));
   Serial.println(F("  v count     -> Show favourite count"));
-  Serial.println(F("  v get <n>   -> Retrieve favourite by index (0-based)"));
+  Serial.println(F("  v get <n>   -> Retrieve favourite by index (1-based)"));
   Serial.println(F("  v list      -> List all favourite stations"));
   Serial.println(F("  v play <n>  -> Play favourite number <n>"));
 
