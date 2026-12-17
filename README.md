@@ -4,6 +4,7 @@
 
 ---
 [![logo-color](https://img.shields.io/badge/Index-Badges-70FFD2?logo=github&logoColor=white&labelColor=5B7E3C)](https://github.com/ooikk/Arduino-Documentation/blob/main/badges.md)
+[![logo-color](https://img.shields.io/badge/Index-ESP32_and_ESP8266-76ABAE?logo=github&logoColor=white&labelColor=5B7E3C)](https://github.com/ooikk/Arduino-Documentation/blob/main/ESP32_and_ESP8266_Setup.md)
 [![logo-color](https://img.shields.io/badge/Index-Auto_Generate_Readme-E3AFC9?logo=github&logoColor=white&labelColor=5B7E3C)](https://github.com/ooikk/Arduino-Documentation/blob/main/Auto_Generate_Readme.md)
 [![logo-color](https://img.shields.io/badge/Index-Github_Organizations-E11A45?logo=github&logoColor=white&labelColor=5B7E3C)](https://github.com/ooikk/Arduino-Documentation/blob/main/Github_Organizations.md)
 [![logo-color](https://img.shields.io/badge/Index-General_Info-FFFC8C?logo=github&logoColor=white&labelColor=5B7E3C)](https://github.com/ooikk/Arduino-Documentation/blob/main/General_Info.md)
