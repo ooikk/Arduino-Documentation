@@ -2,8 +2,8 @@
 
 Student setup guide for ESP32 and ESP8266 (NodeMCU) boards.
 
-<img width="567" height="1067" alt="image" src="https://github.com/user-attachments/assets/f01b76da-5683-4346-bcde-fa049fed8682" />
-<img width="503" height="931" alt="image" src="https://github.com/user-attachments/assets/09c19430-d2fb-44fc-a6da-bb550e2d6ae2" />
+<img width="60%" height="auto" alt="image" src="https://github.com/user-attachments/assets/f01b76da-5683-4346-bcde-fa049fed8682" />
+<img width="60%" height="auto" alt="image" src="https://github.com/user-attachments/assets/09c19430-d2fb-44fc-a6da-bb550e2d6ae2" />
 
 
 
