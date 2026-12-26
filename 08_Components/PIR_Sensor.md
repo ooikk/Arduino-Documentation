@@ -157,3 +157,7 @@ Single Trigger is useful when you want each detection event to generate a fixed-
 **Important:** A PIR sensor does not detect stationary people. Even in Repeat mode, if someone remains completely still, the sensor may stop detecting motion and OUT will eventually return LOW.
 
 For your ESP32 learning lab, I suggest demonstrating both modes with a 5-second timer. It makes the difference very easy to observe using Serial Monitor.
+
+# Reference
+
+https://lastminuteengineers.com/pir-sensor-arduino-tutorial/
