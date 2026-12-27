@@ -408,9 +408,7 @@ Typical HC-SR501 modules have a delay range of several seconds to several minute
 
 ## 6.3 Single trigger versus repeat trigger
 
-![HC-SR501 PIR Sensor | Pit](https://images.openai.com/static-rsc-4/NSU2M4l3Egs59zQv9-1nh_sDhg9OwtA0TL9rI9QyyvU4UXru9dOFpaIVN2mh9KCZYMIQ9SQ2JsKbyNDqc1Gv323ucqsyYe4tCO3ks0H1isoHuV99PHdlnEjSy2p0fgrItOzf6qEOBmOJFowYdSP1banLawL5R3qZGCaI7I7NXAo?purpose=inline)
-
-[pietropoluzzi.it](https://pietropoluzzi.it/blog/embedded/arduino/fundamentals/input/hc-sr-501-pir-sensor/?utm_source=chatgpt.com)
+<img width="60%"  alt="image" src="https://github.com/user-attachments/assets/b2c44a71-3e4e-44ec-bf87-997943e9a463" />
 
 The jumper selects two operating modes.
 
@@ -428,6 +426,12 @@ Example with a 5-second timer:
 | 2s | Motion detected again | HIGH |
 | 5s | Original timer expires | LOW |
 
+HC-SR501 PIR Sensor | Pit
+
+<img width="60%" alt="image" src="https://github.com/user-attachments/assets/ad6f309a-03c7-4c2b-a1ba-7dd938296a10" />
+
+[pietropoluzzi.it](https://pietropoluzzi.it/blog/embedded/arduino/fundamentals/input/hc-sr-501-pir-sensor/)
+
 **Repeat trigger (H mode / retriggering)**
 
 Further movement while OUT is HIGH restarts the timer.
@@ -440,6 +444,10 @@ Example:
 | 2s | Motion detected again | HIGH, timer restarted |
 | 5s | Timer not expired | HIGH |
 | 7s | Timer expires | LOW |
+
+<img width="60%"  alt="image" src="https://github.com/user-attachments/assets/00469197-516a-4be2-a39f-8915ced8b163" />
+
+[instructables.com](https://www.instructables.com/Motion-Detector-Alarm-Circuit-Using-PIR-Sensor/)
 
 ### Which mode should you use?
 
