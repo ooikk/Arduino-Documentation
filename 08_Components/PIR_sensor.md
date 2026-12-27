@@ -412,6 +412,17 @@ Typical HC-SR501 modules have a delay range of several seconds to several minute
 
 The jumper selects two operating modes.
 
+HC-SR501 PIR Sensor | Pit
+
+<img width="60%" alt="image" src="https://github.com/user-attachments/assets/ad6f309a-03c7-4c2b-a1ba-7dd938296a10" />
+
+[pietropoluzzi.it](https://pietropoluzzi.it/blog/embedded/arduino/fundamentals/input/hc-sr-501-pir-sensor/)
+
+<img width="60%"  alt="image" src="https://github.com/user-attachments/assets/00469197-516a-4be2-a39f-8915ced8b163" />
+
+[instructables.com](https://www.instructables.com/Motion-Detector-Alarm-Circuit-Using-PIR-Sensor/)
+
+
 **Single trigger (L mode / non-retriggering)**
 
 Once motion is detected, OUT becomes HIGH.
@@ -426,11 +437,7 @@ Example with a 5-second timer:
 | 2s | Motion detected again | HIGH |
 | 5s | Original timer expires | LOW |
 
-HC-SR501 PIR Sensor | Pit
 
-<img width="60%" alt="image" src="https://github.com/user-attachments/assets/ad6f309a-03c7-4c2b-a1ba-7dd938296a10" />
-
-[pietropoluzzi.it](https://pietropoluzzi.it/blog/embedded/arduino/fundamentals/input/hc-sr-501-pir-sensor/)
 
 **Repeat trigger (H mode / retriggering)**
 
@@ -445,9 +452,7 @@ Example:
 | 5s | Timer not expired | HIGH |
 | 7s | Timer expires | LOW |
 
-<img width="60%"  alt="image" src="https://github.com/user-attachments/assets/00469197-516a-4be2-a39f-8915ced8b163" />
 
-[instructables.com](https://www.instructables.com/Motion-Detector-Alarm-Circuit-Using-PIR-Sensor/)
 
 ### Which mode should you use?
 
@@ -477,9 +482,12 @@ For repeatable experiments:
 
 ## 7.1 HC-SR501 / HW-416A board layout
 
-![Motion-controlled Lamp (Without a Microcontroller) - Hackster.io](https://images.openai.com/static-rsc-4/JwmbhcxujhRpkwIEzsQooOO2jlEs6Kt_ujsO9IW4uVfyhYtircotYocnzGeE2pxm_0TM2QW_whJpvCpWWiNn4cgdBjYIQ5wiqtTCHWY5IBntqyBZvpadBJPhCnQss0-KOimemv1rvS40C-4TaOogoLPnEjMxXB_hfmGwODVVtXw?purpose=inline)
+Motion-controlled Lamp (Without a Microcontroller) - Hackster.io
 
-[hackster.io](https://www.hackster.io/Akshet_Patel/motion-controlled-lamp-without-a-microcontroller-cf472f?utm_source=chatgpt.com)
+<img width="60%"  alt="image" src="https://github.com/user-attachments/assets/bdd2f145-08c8-4b6e-8e38-38cb157c7a9e" />
+
+
+[hackster.io](https://www.hackster.io/Akshet_Patel/motion-controlled-lamp-without-a-microcontroller-cf472f)
 
 The typical board layout can be divided into four functional areas:
 
@@ -516,9 +524,12 @@ The Arduino `digitalRead()` function is sufficient.
 
 ## 8.1 Basic interface
 
-![2.16 HR-SR501 | ELEGOO Wiki](https://images.openai.com/static-rsc-4/tvPNInHyPw1M3qnnxNJiN9QMnhwO_ObWgoOxr8Xiptjiz3ieyZ-WQqTy17fl4SgfcHbJMgrBojY6eTFzvdcmsq2P0O6qLR6vM7ypMYCkx1YjAP4-JDEnyO-Lfy_vuo3r-xocit56Gp10CWV6w0lJwlpNlx3joNUqYQDnG_FejJ8?purpose=inline)
+2.16 HR-SR501 | ELEGOO Wiki
 
-[wiki.elegoo.com](https://wiki.elegoo.com/oshw-getting-started-kits/hcsr501?utm_source=chatgpt.com)
+<img width="40%" alt="image" src="https://github.com/user-attachments/assets/be12f079-1ab2-493b-99bd-525cfb089ff3" />
+
+
+[wiki.elegoo.com](https://wiki.elegoo.com/oshw-getting-started-kits/hcsr501)
 
 For this example:
 
@@ -770,11 +781,10 @@ For an HW-416A that is not responding:
 
 # 10. Applications of PIR sensors
 
-![PIR Sensörlü ve Uygulama Kontrolü ile Akıllı Tavan Işığı-Çin'inPIR hareket Sensörü Anahtarı, Zigbee Kontrol Anahtarı](https://images.openai.com/static-rsc-4/OZFhHyfgK4XT_PBa3R5G7fkCxj7CanjK7uIpCYewWFem9rhv2jjuWlbWzBv9s0kDFsiWIWaWtFuI-lzFbDG7J-KUVAeBQuaWQOyjP2pB0ZJnPZCQXDMrQPWKmBCAbmzUdfRz-2dCsIqxqYQKCBGNbWH3UQJV1KY-AyI2TljsQaQ?purpose=inline)
 
-![What is a Passive Infrared (PIR) Sensor? PIR Sensor Meaning | Isarsoft](https://images.openai.com/static-rsc-4/Y09DCwvAA5nUqkPEFDU1mgXc95q7GTKves-U97WPJeZ4dLubHjLImg7ypB7LuIH-G0Iu_2Z_42wmxEfOcxXMAD2zf_diILuhHs_XBOAmVRBqk-KKJvc2lBkze6Pf17ULeLfiCCqekASAG7h4OPykt1YQB44T-fDM1d2WAk6XfiQ?purpose=inline)
+<img width="30%"  alt="image" src="https://github.com/user-attachments/assets/d949564b-cd35-4064-8080-d063818414c5" /><img width="30%"  alt="image" src="https://github.com/user-attachments/assets/f5ebd269-f16e-4c02-9dc6-18580da7532a" /><img width="30%"  alt="image" src="https://github.com/user-attachments/assets/a375eec4-7779-46c7-8d2f-5e9519768a3d" />
 
-![Universal design principles: Low physical effort | Universal design, Design, Automatic door](https://images.openai.com/static-rsc-4/XDoyhsTj2hEXCgxjoc0QXobfDSYtaDmsD5H10t5KfmFnRNKpgQYlx3YRYmNwoNwxeM_ap2AG1tsuh5Bkg4cjucxYNLHnAcgIp-VRUSkMNPFJQc9RQg0lTdwCWd7TLFVt_OqTd7JqouF-RTlGrnXnvGJPdV_fw-Blt8BzyLGRzAc?purpose=inline)
+
 
 Common applications include:
 
