@@ -531,6 +531,9 @@ The Arduino `digitalRead()` function is sufficient.
 
 [wiki.elegoo.com](https://wiki.elegoo.com/oshw-getting-started-kits/hcsr501)
 
+<img width="469" height="372" alt="image" src="https://github.com/user-attachments/assets/4b7b251d-c22a-4c30-a563-fa60dde54253" />
+
+
 For this example:
 
 | Signal | ESP32-S3 |
