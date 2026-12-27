@@ -174,7 +174,7 @@ These are complete modules containing a pyroelectric sensing element, amplifier,
 **HC-SR501 / HW-416A**
 
 Sensoren | AZ Delivery
-<img width="60%" height="auto" alt="image" src="https://github.com/user-attachments/assets/5d7f229b-fe22-49b2-a5e0-c65ee65364d1" />
+<img width="30%" height="auto" alt="image" src="https://github.com/user-attachments/assets/5d7f229b-fe22-49b2-a5e0-c65ee65364d1" />
 
 - Typical supply: 4.5–20V (verify the particular board).
 - Usually has an onboard 3.3V regulator.
@@ -185,7 +185,7 @@ Sensoren | AZ Delivery
 **AM312 mini PIR**
 
 AM312 Mini PIR Motion Sensor - Digital Output – Voltaat
-<img width="60%" height="auto" alt="image" src="https://github.com/user-attachments/assets/9d086f86-f239-4582-af7a-a1b035fcfd49" />
+<img width="30%" height="auto" alt="image" src="https://github.com/user-attachments/assets/9d086f86-f239-4582-af7a-a1b035fcfd49" />
 
 
 
@@ -201,7 +201,7 @@ AM312 Mini PIR Motion Sensor - Digital Output – Voltaat
 
 AS312 (AM312) Mini PIR module - ขาย Arduino อุปกรณ์ฯ ,ESR meter 18650 : Inspired by LnwShop.com (v2)
 
-<img width="60%" height="auto" alt="image" src="https://github.com/user-attachments/assets/64dc0f02-f652-42f5-90b3-856153ac1401" />
+<img width="30%" height="auto" alt="image" src="https://github.com/user-attachments/assets/64dc0f02-f652-42f5-90b3-856153ac1401" />
 
 - Typically designed for low-voltage operation.
 - Often operates from approximately 2.7–3.3V, depending on module implementation.
