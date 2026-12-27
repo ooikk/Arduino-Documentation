@@ -15,6 +15,14 @@ The guide also incorporates our earlier troubleshooting observations:
 
 # 1. Introduction to PIR sensors
 
+![How to Use HC-SR501 PIR motion sensor: Pinouts, Specs, and Examples | Cirkit Designer](https://images.openai.com/static-rsc-4/4bmZm7FuEnX4Q8nSwCGs4-HmD0vSefFHa5gkFKFD3iPw6ztVEe1nIoGLD_RpFkk6WTLNTsJX87dlTDf9pDhB-1DwEIiW4P063l7XW_zDzt63kLBRdm_V_0puG79ZUYkqE5AN6HjkENxOcAdrhHqz_Yj_fZ0RbbPQn5OaCt_ZxTo?purpose=inline)
+
+![TruSens HC-SR501 PIR Motion Detector | Rapid Electronics](https://images.openai.com/static-rsc-4/zMoQl6o7N-gMOFf0kHo62nm2G3c_k1Xs9Kd6UfOEvEJXd4UED4e_7SFIwhWB0xp4sxjsGE38Hbl3K7kdasUY9mNFIDppdzrkE4u2lMOx--QFl-8jDsBA28tJT4iZVm8uFEtAnTftanadC2f7-C6l5l2lrqwA05ecFHaOjO_7z9k?purpose=inline)
+
+![AM312 Mini PIR Motion Sensor - Myduino](https://images.openai.com/static-rsc-4/bPg35lWzLtNzpsSZCLt-yqAahezZpcN5ZmQwPUPhskI0O1nprEmeZsYz6Ob0ZqhtiRwaNqsrMhXmHKcN0jGnJBk5aMj8n3UDJId8eIZ8BdN03gQy0jh6wUZc1qmTjUtVTcio8vHamhc7Mm7ZaBr1nxY-vhQPIMFZH7Bwk2ET8KI?purpose=inline)
+
+![Bewegungsmelder, PIR-Sensor - HC-SR501 – HSHL Mechatronik](https://images.openai.com/static-rsc-4/Hq2w16AGAtLZyGxKMK3GRAnKsAcG6dTiR6yuga830CBPsfBNGp5Keg0zI2gCop5XTLn-8SRgJEvjl_zJETb_v7kFDWlnIKucopTFeSSTR7hyLQTORNqugmxKG7BdPWMCpdJWRSetJTf98eK8kBL-q5S1Kf2a9eY4t2s3KxF3wzU?purpose=inline)
+
 PIR stands for **Passive Infrared**.
 
 A PIR sensor detects changes in infrared radiation emitted naturally by objects, particularly warm objects such as humans and animals.
@@ -78,6 +86,10 @@ This explains why PIR sensors commonly use pyroelectric elements sensitive to in
 
 ## 2.2 The pyroelectric effect
 
+![Motion Detection Sensors and Circuits | Tutorials on Electronics | Next Electronics](https://images.openai.com/static-rsc-4/1zpeD5eaATusgNIXbZM9DWCW7CV_yo1P2pZWl_EG-kd7VcGs2q0a3_qWh2oF_Dy-DgygYx5O9kHj3lL321X5m8yx4eT5fZay3he8I7_Ja91-36bRWI1hsXOOxVqCePPQSEJReSa8aFM8DtpJf-gAgyw2gHKmA-tFiPnWd0nmcpI?purpose=inline)
+
+[next.gr](https://www.next.gr/tutorials/sensors-and-transducers/motion-detection-sensors-and-circuits-tutorial?utm_source=chatgpt.com)
+
 The heart of a PIR sensor is a pyroelectric material.
 
 Common materials include:
@@ -107,6 +119,10 @@ This is why a stationary person does not continuously generate a strong PIR sign
 
 Most conventional PIR sensors use two sensing elements connected in opposite polarity.
 
+![What is a PIR Sensor, How it Works](https://images.openai.com/static-rsc-4/1q0JG8S8yBr7uZBASvK5yjYwE84pGzfrADhFLieHQV65GaZf0mEeYamLVJinng7g96leESQvgEPrdi4HSbxNbuNDvXsGOaC9KxASjPQ0GnTqUoHOEP3eYh__h_61QcaZT3wDZylDcr32ZypeINK6vkhCY-XeovhktQ57fzT8GQU?purpose=inline)
+
+[thecustomizewindows.com](https://thecustomizewindows.com/2024/03/what-is-a-pir-sensor-works/?utm_source=chatgpt.com)
+
 The two elements form a differential sensing arrangement.
 
 When both elements receive approximately the same infrared radiation, their electrical outputs largely cancel.
@@ -125,6 +141,10 @@ It also explains why movement across the sensor's field of view is generally mor
 
 A typical HC-SR501 / HW-416A module contains several functional sections.
 
+![HC-SR501 PIR Sensor: Features, Trigger Modes, and Uses](https://images.openai.com/static-rsc-4/z-ibm6viBzR19nyUQM1T9CzPYqfDMOcnpjoZ_cdWZmxCLYTZKHDRQU620cbSlO7OctXjCTk0e6TDDRktFPBjiE1LpUfcudrzjivUe13kxPEEdGWX-k3D7fyRzzRJIc5RtTmYsYODWKtSLFrePPgbFeurngBGCwqkcMvQ5aAoW5E?purpose=inline)
+
+[allelcoelec.com](https://www.allelcoelec.com/blog/HC-SR501-PIR-Sensor-Features%2CTrigger-Modes%2Cand-Uses.html?utm_source=chatgpt.com)
+
 ## 3.1 Main components
 
 | Component | Function |
@@ -139,6 +159,10 @@ A typical HC-SR501 / HW-416A module contains several functional sections.
 | Output circuitry | Produces digital HIGH/LOW signal |
 
 ## 3.2 Fresnel lens
+
+![φ16.8mm Round Infrared Fresnel Lens | Focal Length 19mm | 20M Sensing for PIR Probe Night Light - Shandong Yuying Optical Instrument Co., Ltd](https://images.openai.com/static-rsc-4/JEN8PEbgeqZnHKTrPSqe8P7HtnqBq9IJvhqgoKpzpflZ5h5eOZyOX5J2wpajyDU5hW-5TT93h7hsBZ1C2i8LvhUqoKLMv_Zg--edukiUmlqZVm5351OhfAJqIjk1-OroSnceZBnnGHg8JhHrpXBzA6IySmgQQY4TjIv6XIwfGSw?purpose=inline)
+
+[yuyingfresnel.com](https://www.yuyingfresnel.com/InfraredSensingFresnelLens/Infrared-Fresnel-Lens-1719.html?utm_source=chatgpt.com)
 
 The white plastic dome is not merely a protective cover.
 
@@ -161,6 +185,10 @@ Removing or incorrectly positioning the lens can significantly reduce detection 
 
 ## 3.3 BISS0001 signal-processing IC
 
+![motion_sensor_BISS0001](https://images.openai.com/static-rsc-4/W6WAjxkuU6A7Xqy8-hOg2VSwH9_2b6HjHsoVLdJnpuwoPdjtnIfIvSDDH0GnufaK0kHgjXiow59zijxgsgTIblFss7p61CSIkTRrIShSF_eGYB26tNGye60Xx9DVL_feB7UIkushzAzhyDegpoUF3Sd8ApRL4i4gzjFPk4RXYsM?purpose=inline)
+
+[hatakekara.com](https://hatakekara.com/motion_sensor_biss0001/?utm_source=chatgpt.com)
+
 The BISS0001 is a dedicated PIR motion detector controller.
 
 It contains functional blocks including:
@@ -182,6 +210,12 @@ The exact supporting circuitry and pin connections depend on the board implement
 
 Different PIR modules are designed for different supply voltages, sizes, detection distances and applications.
 
+![Sensor de Movimiento PIR en Modulo HC-SR501 con Lente Fresnel | Hi-Fi SAC Perú](https://images.openai.com/static-rsc-4/o37opf7fig3v8KIRf85nASeSmSjdXimd0yHXriOdVDHsqT1j2WZj8CYnkZcfwMcJb5svBoa67T6iN2WYz3IQYlFBVnZSkSZS9cfrUpuMpneTSKvXXvwhXBgw2gUPebjjOUHwdPD_DwNJjOa_7JG05wx4w_gf17jDn4g9vlvcBsc?purpose=inline)
+
+![AM312 Mini PIR Motion Sensor - Digital Output – Voltaat](https://images.openai.com/static-rsc-4/MC0V4B5-gPEPrPdXnnE6gjxQXfus-vafiraxkS8GNVGjuTL1song6auOPFWhbZeU9Y0BylP-5J74gfr3rKKPfPuyQ9xqmMz9UPXch7kk018F67Xc6mxbRoNR2PfyONYqYAxOyD4JHbcEtyz3HJOAZ6AmKaXjKc7rojZxP1KOjTs?purpose=inline)
+
+![2 PCS RE200B-P Human Infrared Pyroelectric Sensor 200BP 2.2V - 15V Radial Sensor | eBay](https://images.openai.com/static-rsc-4/rHSH3B8e3MZ-zLQmXnp5VsiRT-uyqzxXfwu7mfvNsApqt_iRUc_Lyu6ByFbya2xni_2SRRRaTIyvuhE0p1wykfE0WlDX14O9pTkTTSac8groamNue5gpQi5JfgDfu4GdxHsyiZefuQBvQkzsbVrl56as_as1SN9l1qrWRMT7E8Q?purpose=inline)
+
 ## 4.1 Module comparison
 
 | Module | Typical supply | Characteristics |
@@ -195,6 +229,10 @@ Different PIR modules are designed for different supply voltages, sizes, detecti
 The specifications above are typical product specifications, not universal guarantees.
 
 ### HC-SR501 / HW-416A
+
+![PIRモーションモジュール (HC-SR501) — SunFounder Universal Maker Sensor Kit  ドキュメント](https://images.openai.com/static-rsc-4/5SDpmGiSHiji0XeFQBxfM8z5bTa3aTXE4631g_XOj-w7UVd6eDHHCNCPPNc2RKKb9JA8y3v46uoKqmuHATvQn8TrMcuHxZwDsJq8U4HglCfmGv0hjWWwmQa_PuMHolAc-tt5Pjdc_W897YSMxLY7zlEDsRtYF8inQJumzt6gllE?purpose=inline)
+
+[docs.sunfounder.com](https://docs.sunfounder.com/projects/umsk/ja/latest/01_components_basic/12-component_pir_motion.html?utm_source=chatgpt.com)
 
 This is our primary experimental module.
 
@@ -211,6 +249,10 @@ Typical characteristics:
 **Our practical finding:** Direct 3.3V supply resulted in abnormal behaviour. A proper 5V supply restored operation.
 
 ### AM312
+
+![Tiny AM312 PIR Passive Infra Red Motion Detector — PMD Way](https://images.openai.com/static-rsc-4/Og8tt-39xsMMBY6PclL0HRrrYwZHR89jVt0l3VunsDw4qlnohyhbkEx3p_EEvSeiAM6NV1R6SJA6SLAX7sJZUab5MeC8KqH_syVufWyrtI5vSUPSai61x3Y-pU8Te62jVhE3kRRZmrY_gdCF7KtlanTPr4x9YmeQmZ_3aKg8SAw?purpose=inline)
+
+[pmdway.com](https://pmdway.com/products/tiny-am312-pir-passive-infra-red-motion-detector?utm_source=chatgpt.com)
 
 The AM312 is useful for low-power embedded systems.
 
@@ -237,6 +279,10 @@ For the standard HC-SR501 / HW-416A, the following are useful design assumptions
 For current consumption, consult the specific module datasheet or measure the actual board. The presence of an onboard regulator and indicator LED can change the consumption.
 
 ## 5.2 Application circuit
+
+![ESP32 MicroPython Motion Sensor | ESP32 MicroPython Tutorial](https://images.openai.com/static-rsc-4/kMbu7EPEVItpx_n_3ygRs_EWvdtD3XiM4TcM_X00fU6gHUcWHntpYzcv1h7jvSoq2p1-5D5Th1xyuIBqvqjS8IuYSHBnpRtAOWuu5SqryVPMajrKmsrfrFCEBJwABN1fIbbVdTSDqG27K90OxY0lxZuHEMr5HsNo8NMsj-igEeg?purpose=inline)
+
+[newbiely.com](https://newbiely.com/tutorials/esp32-micropython/esp32-micropython-motion-sensor?utm_source=chatgpt.com)
 
 The recommended connections are:
 
@@ -303,6 +349,10 @@ For a relay coil, add a flyback diode across the coil.
 
 # 6. Tuning and calibration
 
+![Configuring HC-SR501 PIR Motion Sensor Detection Range and Output Timing](https://images.openai.com/static-rsc-4/EH4-V25L_nbKtuW-B7gqSyXKrKGy_OVdGrK8SIBz9xlbAkGQrtZFs4SWlwkl7fQj30ZUfd3JBdEaiGEYjMaV9qAZTMpzVT-It93MVjS3p_fzM_DTXCjQ399ym9D7mEKAK4tyybInIXPgyOBbuEZ4nO1Jn9b6BAvG79Pl4IzISL4?purpose=inline)
+
+[esp32.implrust.com](https://esp32.implrust.com/pir-sensor/settings.html?utm_source=chatgpt.com)
+
 The HC-SR501 typically provides two potentiometers and one trigger-mode jumper.
 
 ## 6.1 Sensitivity adjustment
@@ -334,6 +384,10 @@ The timer controls how long OUT remains HIGH after a trigger.
 Typical HC-SR501 modules have a delay range of several seconds to several minutes, but the actual range depends on the module components.
 
 ## 6.3 Single trigger versus repeat trigger
+
+![HC-SR501 PIR Sensor | Pit](https://images.openai.com/static-rsc-4/NSU2M4l3Egs59zQv9-1nh_sDhg9OwtA0TL9rI9QyyvU4UXru9dOFpaIVN2mh9KCZYMIQ9SQ2JsKbyNDqc1Gv323ucqsyYe4tCO3ks0H1isoHuV99PHdlnEjSy2p0fgrItOzf6qEOBmOJFowYdSP1banLawL5R3qZGCaI7I7NXAo?purpose=inline)
+
+[pietropoluzzi.it](https://pietropoluzzi.it/blog/embedded/arduino/fundamentals/input/hc-sr-501-pir-sensor/?utm_source=chatgpt.com)
 
 The jumper selects two operating modes.
 
@@ -392,6 +446,10 @@ For repeatable experiments:
 
 ## 7.1 HC-SR501 / HW-416A board layout
 
+![Motion-controlled Lamp (Without a Microcontroller) - Hackster.io](https://images.openai.com/static-rsc-4/JwmbhcxujhRpkwIEzsQooOO2jlEs6Kt_ujsO9IW4uVfyhYtircotYocnzGeE2pxm_0TM2QW_whJpvCpWWiNn4cgdBjYIQ5wiqtTCHWY5IBntqyBZvpadBJPhCnQss0-KOimemv1rvS40C-4TaOogoLPnEjMxXB_hfmGwODVVtXw?purpose=inline)
+
+[hackster.io](https://www.hackster.io/Akshet_Patel/motion-controlled-lamp-without-a-microcontroller-cf472f?utm_source=chatgpt.com)
+
 The typical board layout can be divided into four functional areas:
 
 | Board area | Components | Purpose |
@@ -426,6 +484,10 @@ No special PIR library is required for the HC-SR501 / HW-416A.
 The Arduino `digitalRead()` function is sufficient.
 
 ## 8.1 Basic interface
+
+![2.16 HR-SR501 | ELEGOO Wiki](https://images.openai.com/static-rsc-4/tvPNInHyPw1M3qnnxNJiN9QMnhwO_ObWgoOxr8Xiptjiz3ieyZ-WQqTy17fl4SgfcHbJMgrBojY6eTFzvdcmsq2P0O6qLR6vM7ypMYCkx1YjAP4-JDEnyO-Lfy_vuo3r-xocit56Gp10CWV6w0lJwlpNlx3joNUqYQDnG_FejJ8?purpose=inline)
+
+[wiki.elegoo.com](https://wiki.elegoo.com/oshw-getting-started-kits/hcsr501?utm_source=chatgpt.com)
 
 For this example:
 
@@ -676,6 +738,12 @@ For an HW-416A that is not responding:
 9. Only after verifying the output, connect it to the ESP32-S3.
 
 # 10. Applications of PIR sensors
+
+![PIR Sensörlü ve Uygulama Kontrolü ile Akıllı Tavan Işığı-Çin'inPIR hareket Sensörü Anahtarı, Zigbee Kontrol Anahtarı](https://images.openai.com/static-rsc-4/OZFhHyfgK4XT_PBa3R5G7fkCxj7CanjK7uIpCYewWFem9rhv2jjuWlbWzBv9s0kDFsiWIWaWtFuI-lzFbDG7J-KUVAeBQuaWQOyjP2pB0ZJnPZCQXDMrQPWKmBCAbmzUdfRz-2dCsIqxqYQKCBGNbWH3UQJV1KY-AyI2TljsQaQ?purpose=inline)
+
+![What is a Passive Infrared (PIR) Sensor? PIR Sensor Meaning | Isarsoft](https://images.openai.com/static-rsc-4/Y09DCwvAA5nUqkPEFDU1mgXc95q7GTKves-U97WPJeZ4dLubHjLImg7ypB7LuIH-G0Iu_2Z_42wmxEfOcxXMAD2zf_diILuhHs_XBOAmVRBqk-KKJvc2lBkze6Pf17ULeLfiCCqekASAG7h4OPykt1YQB44T-fDM1d2WAk6XfiQ?purpose=inline)
+
+![Universal design principles: Low physical effort | Universal design, Design, Automatic door](https://images.openai.com/static-rsc-4/XDoyhsTj2hEXCgxjoc0QXobfDSYtaDmsD5H10t5KfmFnRNKpgQYlx3YRYmNwoNwxeM_ap2AG1tsuh5Bkg4cjucxYNLHnAcgIp-VRUSkMNPFJQc9RQg0lTdwCWd7TLFVt_OqTd7JqouF-RTlGrnXnvGJPdV_fw-Blt8BzyLGRzAc?purpose=inline)
 
 Common applications include:
 
