@@ -33,6 +33,11 @@ Bewegungsmelder, PIR-Sensor - HC-SR501 – HSHL Mechatronik
 
 <img width="30%" alt="image" src="https://github.com/user-attachments/assets/f2d5d9c9-0992-4518-8b90-dce21f046246" />
 
+| How to Use HC-SR501 PIR motion sensor: Pinouts, Specs, and Examples \| Cirkit Designer | TruSens HC-SR501 PIR Motion Detector \| Rapid Electronics | AM312 Mini PIR Motion Sensor - Myduino | Bewegungsmelder, PIR-Sensor - HC-SR501 – HSHL Mechatronik |
+|---|---|---|---|
+| <img width="100%" alt="image" src="https://github.com/user-attachments/assets/8e66c64e-d793-42d2-aa59-78c24ec72cbd" /> | <img width="100%" alt="image" src="https://github.com/user-attachments/assets/64caaaec-9b42-430a-94d0-8a2713d91860" /> | <img width="100%" alt="image" src="https://github.com/user-attachments/assets/9a298e46-56bc-46dd-8e39-6cede6c30688" /> | <img width="100%" alt="image" src="https://github.com/user-attachments/assets/f2d5d9c9-0992-4518-8b90-dce21f046246" /> |
+
+
 
 PIR stands for **Passive Infrared**.
 
