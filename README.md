@@ -356,6 +356,9 @@ https://www.calculator.net/resistor-calculator.html
 ✔️ Cirkit Designer:
 https://app.cirkitdesigner.com/
 
+✔️ Mokxi:
+https://mokxi.com/
+
 Tinkercad: 
 https://www.tinkercad.com/
 
