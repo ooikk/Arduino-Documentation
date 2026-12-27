@@ -242,9 +242,10 @@ The specifications above are typical product specifications, not universal guara
 
 ### HC-SR501 / HW-416A
 
-![PIRモーションモジュール (HC-SR501) — SunFounder Universal Maker Sensor Kit  ドキュメント](https://images.openai.com/static-rsc-4/5SDpmGiSHiji0XeFQBxfM8z5bTa3aTXE4631g_XOj-w7UVd6eDHHCNCPPNc2RKKb9JA8y3v46uoKqmuHATvQn8TrMcuHxZwDsJq8U4HglCfmGv0hjWWwmQa_PuMHolAc-tt5Pjdc_W897YSMxLY7zlEDsRtYF8inQJumzt6gllE?purpose=inline)
+<img width="40%"  alt="image" src="https://github.com/user-attachments/assets/b68c6a85-e4c6-4520-81c0-a11cafe283ac" />
 
-[docs.sunfounder.com](https://docs.sunfounder.com/projects/umsk/ja/latest/01_components_basic/12-component_pir_motion.html?utm_source=chatgpt.com)
+
+[docs.sunfounder.com](https://docs.sunfounder.com/projects/umsk/ja/latest/01_components_basic/12-component_pir_motion.html?)
 
 This is our primary experimental module.
 
@@ -262,9 +263,10 @@ Typical characteristics:
 
 ### AM312
 
-![Tiny AM312 PIR Passive Infra Red Motion Detector — PMD Way](https://images.openai.com/static-rsc-4/Og8tt-39xsMMBY6PclL0HRrrYwZHR89jVt0l3VunsDw4qlnohyhbkEx3p_EEvSeiAM6NV1R6SJA6SLAX7sJZUab5MeC8KqH_syVufWyrtI5vSUPSai61x3Y-pU8Te62jVhE3kRRZmrY_gdCF7KtlanTPr4x9YmeQmZ_3aKg8SAw?purpose=inline)
+<img width="30%"  alt="image" src="https://github.com/user-attachments/assets/e85a120d-e35e-4e44-b3b3-a7c0f07ee170" />
 
-[pmdway.com](https://pmdway.com/products/tiny-am312-pir-passive-infra-red-motion-detector?utm_source=chatgpt.com)
+
+[pmdway.com](https://pmdway.com/products/tiny-am312-pir-passive-infra-red-motion-detector)
 
 The AM312 is useful for low-power embedded systems.
 
@@ -292,9 +294,10 @@ For current consumption, consult the specific module datasheet or measure the ac
 
 ## 5.2 Application circuit
 
-![ESP32 MicroPython Motion Sensor | ESP32 MicroPython Tutorial](https://images.openai.com/static-rsc-4/kMbu7EPEVItpx_n_3ygRs_EWvdtD3XiM4TcM_X00fU6gHUcWHntpYzcv1h7jvSoq2p1-5D5Th1xyuIBqvqjS8IuYSHBnpRtAOWuu5SqryVPMajrKmsrfrFCEBJwABN1fIbbVdTSDqG27K90OxY0lxZuHEMr5HsNo8NMsj-igEeg?purpose=inline)
+<img width="30%" alt="image" src="https://github.com/user-attachments/assets/6fed3cff-bc27-428b-816f-46e742a29049" />
 
-[newbiely.com](https://newbiely.com/tutorials/esp32-micropython/esp32-micropython-motion-sensor?utm_source=chatgpt.com)
+
+[newbiely.com](https://newbiely.com/tutorials/esp32-micropython/esp32-micropython-motion-sensor)
 
 The recommended connections are:
 
@@ -361,9 +364,13 @@ For a relay coil, add a flyback diode across the coil.
 
 # 6. Tuning and calibration
 
-![Configuring HC-SR501 PIR Motion Sensor Detection Range and Output Timing](https://images.openai.com/static-rsc-4/EH4-V25L_nbKtuW-B7gqSyXKrKGy_OVdGrK8SIBz9xlbAkGQrtZFs4SWlwkl7fQj30ZUfd3JBdEaiGEYjMaV9qAZTMpzVT-It93MVjS3p_fzM_DTXCjQ399ym9D7mEKAK4tyybInIXPgyOBbuEZ4nO1Jn9b6BAvG79Pl4IzISL4?purpose=inline)
+<img width="30%" alt="image" src="https://github.com/user-attachments/assets/41021997-6444-4f74-bb93-4c54983f8583" />
 
-[esp32.implrust.com](https://esp32.implrust.com/pir-sensor/settings.html?utm_source=chatgpt.com)
+<img width="60%"  alt="image" src="https://github.com/user-attachments/assets/b2c44a71-3e4e-44ec-bf87-997943e9a463" />
+
+[Interfacing HC-SR501 PIR Motion Sensor with Arduino - Electronics 360](https://www.electronics360.org/interfacing-hc-sr501-pir-motion-sensor-with-arduino/)
+
+[esp32.implrust.com](https://esp32.implrust.com/pir-sensor/settings.html)
 
 The HC-SR501 typically provides two potentiometers and one trigger-mode jumper.
 
