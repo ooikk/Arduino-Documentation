@@ -15,28 +15,7 @@ The guide also incorporates our earlier troubleshooting observations:
 
 # 1. Introduction to PIR sensors
 
-How to Use HC-SR501 PIR motion sensor: Pinouts, Specs, and Examples | Cirkit Designer
-
-<img width="30%" alt="image" src="https://github.com/user-attachments/assets/8e66c64e-d793-42d2-aa59-78c24ec72cbd" />
-
-TruSens HC-SR501 PIR Motion Detector | Rapid Electronics
-
-<img width="30%" alt="image" src="https://github.com/user-attachments/assets/64caaaec-9b42-430a-94d0-8a2713d91860" />
-
-
-AM312 Mini PIR Motion Sensor - Myduino
-
-<img width="30%" alt="image" src="https://github.com/user-attachments/assets/9a298e46-56bc-46dd-8e39-6cede6c30688" />
-
-
-Bewegungsmelder, PIR-Sensor - HC-SR501 – HSHL Mechatronik
-
-<img width="30%" alt="image" src="https://github.com/user-attachments/assets/f2d5d9c9-0992-4518-8b90-dce21f046246" />
-
 | How to Use HC-SR501 PIR motion sensor: Pinouts, Specs, and Examples \| Cirkit Designer | TruSens HC-SR501 PIR Motion Detector \| Rapid Electronics | AM312 Mini PIR Motion Sensor - Myduino | Bewegungsmelder, PIR-Sensor - HC-SR501 – HSHL Mechatronik |
-
-
-
 |---|---|---|---|
 | <img width="100%" alt="image" src="https://github.com/user-attachments/assets/8e66c64e-d793-42d2-aa59-78c24ec72cbd" /> | <img width="100%" alt="image" src="https://github.com/user-attachments/assets/64caaaec-9b42-430a-94d0-8a2713d91860" /> | <img width="100%" alt="image" src="https://github.com/user-attachments/assets/9a298e46-56bc-46dd-8e39-6cede6c30688" /> | <img width="100%" alt="image" src="https://github.com/user-attachments/assets/f2d5d9c9-0992-4518-8b90-dce21f046246" /> |
 
@@ -105,9 +84,13 @@ This explains why PIR sensors commonly use pyroelectric elements sensitive to in
 
 ## 2.2 The pyroelectric effect
 
-![Motion Detection Sensors and Circuits | Tutorials on Electronics | Next Electronics](https://images.openai.com/static-rsc-4/1zpeD5eaATusgNIXbZM9DWCW7CV_yo1P2pZWl_EG-kd7VcGs2q0a3_qWh2oF_Dy-DgygYx5O9kHj3lL321X5m8yx4eT5fZay3he8I7_Ja91-36bRWI1hsXOOxVqCePPQSEJReSa8aFM8DtpJf-gAgyw2gHKmA-tFiPnWd0nmcpI?purpose=inline)
+Motion Detection Sensors and Circuits | Tutorials on Electronics | Next Electronics
 
-[next.gr](https://www.next.gr/tutorials/sensors-and-transducers/motion-detection-sensors-and-circuits-tutorial?utm_source=chatgpt.com)
+<img width="50%" alt="image" src="https://github.com/user-attachments/assets/213b63bd-43d3-45b7-abd6-27e018cbc307" />
+
+
+
+[next.gr:motion-detection-sensors-and-circuits-tutorial](https://www.next.gr/tutorials/sensors-and-transducers/motion-detection-sensors-and-circuits-tutorial)
 
 The heart of a PIR sensor is a pyroelectric material.
 
@@ -138,9 +121,12 @@ This is why a stationary person does not continuously generate a strong PIR sign
 
 Most conventional PIR sensors use two sensing elements connected in opposite polarity.
 
-![What is a PIR Sensor, How it Works](https://images.openai.com/static-rsc-4/1q0JG8S8yBr7uZBASvK5yjYwE84pGzfrADhFLieHQV65GaZf0mEeYamLVJinng7g96leESQvgEPrdi4HSbxNbuNDvXsGOaC9KxASjPQ0GnTqUoHOEP3eYh__h_61QcaZT3wDZylDcr32ZypeINK6vkhCY-XeovhktQ57fzT8GQU?purpose=inline)
+What is a PIR Sensor, How it Works
 
-[thecustomizewindows.com](https://thecustomizewindows.com/2024/03/what-is-a-pir-sensor-works/?utm_source=chatgpt.com)
+<img width="50%" height="auto" alt="image" src="https://github.com/user-attachments/assets/f41c2cce-915f-45a9-9e61-fe8299ccfab4" />
+
+
+[thecustomizewindows.com](https://thecustomizewindows.com/2024/03/what-is-a-pir-sensor-works/)
 
 The two elements form a differential sensing arrangement.
 
@@ -160,9 +146,12 @@ It also explains why movement across the sensor's field of view is generally mor
 
 A typical HC-SR501 / HW-416A module contains several functional sections.
 
-![HC-SR501 PIR Sensor: Features, Trigger Modes, and Uses](https://images.openai.com/static-rsc-4/z-ibm6viBzR19nyUQM1T9CzPYqfDMOcnpjoZ_cdWZmxCLYTZKHDRQU620cbSlO7OctXjCTk0e6TDDRktFPBjiE1LpUfcudrzjivUe13kxPEEdGWX-k3D7fyRzzRJIc5RtTmYsYODWKtSLFrePPgbFeurngBGCwqkcMvQ5aAoW5E?purpose=inline)
+HC-SR501 PIR Sensor: Features, Trigger Modes, and Uses
 
-[allelcoelec.com](https://www.allelcoelec.com/blog/HC-SR501-PIR-Sensor-Features%2CTrigger-Modes%2Cand-Uses.html?utm_source=chatgpt.com)
+<img width="30%" alt="image" src="https://github.com/user-attachments/assets/b3b294a8-4db4-4821-9f94-a5d51987c9e7" />
+
+
+[allelcoelec.com](https://www.allelcoelec.com/blog/HC-SR501-PIR-Sensor-Features%2CTrigger-Modes%2Cand-Uses.html)
 
 ## 3.1 Main components
 
@@ -179,9 +168,12 @@ A typical HC-SR501 / HW-416A module contains several functional sections.
 
 ## 3.2 Fresnel lens
 
-![φ16.8mm Round Infrared Fresnel Lens | Focal Length 19mm | 20M Sensing for PIR Probe Night Light - Shandong Yuying Optical Instrument Co., Ltd](https://images.openai.com/static-rsc-4/JEN8PEbgeqZnHKTrPSqe8P7HtnqBq9IJvhqgoKpzpflZ5h5eOZyOX5J2wpajyDU5hW-5TT93h7hsBZ1C2i8LvhUqoKLMv_Zg--edukiUmlqZVm5351OhfAJqIjk1-OroSnceZBnnGHg8JhHrpXBzA6IySmgQQY4TjIv6XIwfGSw?purpose=inline)
+φ16.8mm Round Infrared Fresnel Lens | Focal Length 19mm | 20M Sensing for PIR Probe Night Light - Shandong Yuying Optical Instrument Co., Ltd
 
-[yuyingfresnel.com](https://www.yuyingfresnel.com/InfraredSensingFresnelLens/Infrared-Fresnel-Lens-1719.html?utm_source=chatgpt.com)
+<img width="50%"  alt="image" src="https://github.com/user-attachments/assets/89a16864-0d9d-4fe6-82fc-736d40401b2e" />
+
+
+[yuyingfresnel.com](https://www.yuyingfresnel.com/InfraredSensingFresnelLens/Infrared-Fresnel-Lens-1719.html)
 
 The white plastic dome is not merely a protective cover.
 
@@ -204,9 +196,11 @@ Removing or incorrectly positioning the lens can significantly reduce detection 
 
 ## 3.3 BISS0001 signal-processing IC
 
-![motion_sensor_BISS0001](https://images.openai.com/static-rsc-4/W6WAjxkuU6A7Xqy8-hOg2VSwH9_2b6HjHsoVLdJnpuwoPdjtnIfIvSDDH0GnufaK0kHgjXiow59zijxgsgTIblFss7p61CSIkTRrIShSF_eGYB26tNGye60Xx9DVL_feB7UIkushzAzhyDegpoUF3Sd8ApRL4i4gzjFPk4RXYsM?purpose=inline)
+motion_sensor_BISS0001
 
-[hatakekara.com](https://hatakekara.com/motion_sensor_biss0001/?utm_source=chatgpt.com)
+<img width="50%" alt="image" src="https://github.com/user-attachments/assets/cb19805f-174a-4fbc-b42f-30f96bca072a" />
+
+[hatakekara.com](https://hatakekara.com/motion_sensor_biss0001/)
 
 The BISS0001 is a dedicated PIR motion detector controller.
 
@@ -229,11 +223,13 @@ The exact supporting circuitry and pin connections depend on the board implement
 
 Different PIR modules are designed for different supply voltages, sizes, detection distances and applications.
 
-![Sensor de Movimiento PIR en Modulo HC-SR501 con Lente Fresnel | Hi-Fi SAC Perú](https://images.openai.com/static-rsc-4/o37opf7fig3v8KIRf85nASeSmSjdXimd0yHXriOdVDHsqT1j2WZj8CYnkZcfwMcJb5svBoa67T6iN2WYz3IQYlFBVnZSkSZS9cfrUpuMpneTSKvXXvwhXBgw2gUPebjjOUHwdPD_DwNJjOa_7JG05wx4w_gf17jDn4g9vlvcBsc?purpose=inline)
+| Sensor de Movimiento PIR en Modulo HC-SR501 con Lente Fresnel|AM312 Mini PIR Motion Sensor - Digital Output – Voltaat |RE200B-P Human Infrared Pyroelectric Sensor 200BP 2.2V - 15V Radial Sensor  |
+|-|-|-|
+|<img width="100%"  alt="image" src="https://github.com/user-attachments/assets/91f074bc-11b1-489d-8fa6-ee2470c1423e" />
+|<img width="100%" alt="image" src="https://github.com/user-attachments/assets/03f1e5ba-08bf-408b-a832-43660404b473" />
+|<img width="100%" alt="image" src="https://github.com/user-attachments/assets/df1cf0f3-fcae-4973-be3d-5c8ab12d2d67" />
+|
 
-![AM312 Mini PIR Motion Sensor - Digital Output – Voltaat](https://images.openai.com/static-rsc-4/MC0V4B5-gPEPrPdXnnE6gjxQXfus-vafiraxkS8GNVGjuTL1song6auOPFWhbZeU9Y0BylP-5J74gfr3rKKPfPuyQ9xqmMz9UPXch7kk018F67Xc6mxbRoNR2PfyONYqYAxOyD4JHbcEtyz3HJOAZ6AmKaXjKc7rojZxP1KOjTs?purpose=inline)
-
-![2 PCS RE200B-P Human Infrared Pyroelectric Sensor 200BP 2.2V - 15V Radial Sensor | eBay](https://images.openai.com/static-rsc-4/rHSH3B8e3MZ-zLQmXnp5VsiRT-uyqzxXfwu7mfvNsApqt_iRUc_Lyu6ByFbya2xni_2SRRRaTIyvuhE0p1wykfE0WlDX14O9pTkTTSac8groamNue5gpQi5JfgDfu4GdxHsyiZefuQBvQkzsbVrl56as_as1SN9l1qrWRMT7E8Q?purpose=inline)
 
 ## 4.1 Module comparison
 
