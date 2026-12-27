@@ -10,4 +10,6 @@
 
 # PIR Sensor
 
-[![logo-color](https://img.shields.io/badge/Index-PIR_Sensor-5B91A3?logo=github&logoColor=white&labelColor=5B7E3C)]](https://github.com/ooikk/Arduino-Documentation/blob/main/08_Components/08_PIR_Sensor/PIR_sensor.md)
+[![logo-color](https://img.shields.io/badge/Index-PIR_Sensor-5B91A3?logo=github&logoColor=white&labelColor=5B7E3C)](https://github.com/ooikk/Arduino-Documentation/blob/main/08_Components/08_PIR_Sensor/PIR_sensor.md)
+
+
