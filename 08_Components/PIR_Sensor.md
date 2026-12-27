@@ -158,6 +158,111 @@ Single Trigger is useful when you want each detection event to generate a fixed-
 
 For your ESP32 learning lab, I suggest demonstrating both modes with a 5-second timer. It makes the difference very easy to observe using Serial Monitor.
 
+---
+
+No. **Not all PIR sensors require 5V or above.** Their operating voltage depends on the PIR sensor design and whether the module includes voltage-regulation and signal-processing circuitry.
+
+There are two important categories.
+
+## **1. PIR sensor modules**
+
+These are complete modules containing a pyroelectric sensing element, amplifier, signal-processing IC and supporting circuitry.
+
+
+
+
+**HC-SR501 / HW-416A**
+
+Sensoren | AZ Delivery
+<img width="1200" height="1200" alt="image" src="https://github.com/user-attachments/assets/5d7f229b-fe22-49b2-a5e0-c65ee65364d1" />
+
+- Typical supply: 4.5–20V (verify the particular board).
+- Usually has an onboard 3.3V regulator.
+- Digital HIGH/LOW output.
+- Not intended for direct 3.3V supply in its standard configuration.
+
+
+**AM312 mini PIR**
+
+AM312 Mini PIR Motion Sensor - Digital Output – Voltaat
+<img width="1024" height="1024" alt="image" src="https://github.com/user-attachments/assets/9d086f86-f239-4582-af7a-a1b035fcfd49" />
+
+
+
+- Typical supply: 2.7–12V.
+- Designed for low-voltage operation.
+- Digital output.
+- Can generally operate directly from 3.3V.
+
+
+
+
+**AS312 mini PIR**
+
+AS312 (AM312) Mini PIR module - ขาย Arduino อุปกรณ์ฯ ,ESR meter 18650 : Inspired by LnwShop.com (v2)
+
+<img width="800" height="801" alt="image" src="https://github.com/user-attachments/assets/64dc0f02-f652-42f5-90b3-856153ac1401" />
+
+- Typically designed for low-voltage operation.
+- Often operates from approximately 2.7–3.3V, depending on module implementation.
+- Suitable for battery-powered applications.
+
+## **2. Bare PIR sensing elements**
+
+<img width="800" height="800" alt="image" src="https://github.com/user-attachments/assets/40faad10-a57f-4832-b58c-e899fad0a4ed" />
+
+
+[szhaiwang.en.made-in-china.com](https://szhaiwang.en.made-in-china.com/product/IBwnrGxTsjcA/China-Lhi-778-Dual-Elements-PIR-Pyroelectric-Infrared-Detector.html?)
+
+
+A bare PIR element is different from a complete PIR module.
+
+It typically produces a very small electrical signal when it detects changes in infrared radiation.
+
+It requires external circuitry:
+
+- Biasing network.
+- High-impedance amplifier.
+- Signal filtering.
+- Comparator or signal-processing circuit.
+
+It does not simply connect to 5V and produce a digital output.
+
+## **3. Comparison for ESP32-S3 applications**
+
+| PIR type | Typical supply | 3.3V compatible? |
+| --- | --- | --- |
+| HC-SR501 | 4.5–20V | Generally no |
+| HW-416A | Check board specification; commonly 4.5–20V | Generally no |
+| AM312 | 2.7–12V | Yes |
+| AS312 | Depends on module version | Usually yes within its specified range |
+| Bare PIR element | Depends on external circuit | Requires interface circuit |
+
+*These are typical specifications, not universal guarantees. Check the actual module datasheet.*
+
+## **4. Important consideration: Supply voltage versus output voltage**
+
+Do not confuse these two specifications.
+
+For example, an HC-SR501 may require 5V at VCC but generate a 3.3V digital output.
+
+ESP32 PIR Motion Sensor: Detect Movement with the HC-SR501
+<img width="1024" height="553" alt="image" src="https://github.com/user-attachments/assets/9ddb16f8-c5d2-4371-aa5c-36f82a538bdc" />
+
+
+[coolplaydev.com](https://coolplaydev.com/esp32-pir-motion-sensor)
+
+For your ESP32-S3:
+
+- PIR VCC: 5V.
+- PIR GND: ESP32 GND.
+- PIR OUT: ESP32 GPIO, provided OUT is verified to be 3.3V or lower.
+
+**My recommendation for your ESP32 learning lab:** Introduce both HC-SR501 and AM312. They make an excellent teaching comparison: one requires a higher supply voltage, while the other is designed for low-voltage embedded applications.
+
+
+---
+
 # Reference
 
 https://lastminuteengineers.com/pir-sensor-arduino-tutorial/
