@@ -96,7 +96,7 @@ Once motion is detected, OUT becomes HIGH and remains HIGH for the duration set 
 
 Further movement during this period does not restart the timer.
 
-<img width="1920" height="1080" alt="image" src="https://github.com/user-attachments/assets/67713dd5-4e61-4c19-8180-4a5b385927b7" />
+<img width="60%" height="auto" alt="image" src="https://github.com/user-attachments/assets/67713dd5-4e61-4c19-8180-4a5b385927b7" />
 
 
 [pietropoluzzi.it](https://pietropoluzzi.it/blog/embedded/arduino/fundamentals/input/hc-sr-501-pir-sensor/)
