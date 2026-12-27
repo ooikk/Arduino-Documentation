@@ -782,7 +782,7 @@ For an HW-416A that is not responding:
 # 10. Applications of PIR sensors
 
 
-<img width="30%"  alt="image" src="https://github.com/user-attachments/assets/d949564b-cd35-4064-8080-d063818414c5" /><img width="30%"  alt="image" src="https://github.com/user-attachments/assets/f5ebd269-f16e-4c02-9dc6-18580da7532a" /><img width="30%"  alt="image" src="https://github.com/user-attachments/assets/a375eec4-7779-46c7-8d2f-5e9519768a3d" />
+<img width="30%"  alt="image" src="https://github.com/user-attachments/assets/d949564b-cd35-4064-8080-d063818414c5" /><img width="50%"  alt="image" src="https://github.com/user-attachments/assets/f5ebd269-f16e-4c02-9dc6-18580da7532a" /><img width="40%"  alt="image" src="https://github.com/user-attachments/assets/a375eec4-7779-46c7-8d2f-5e9519768a3d" />
 
 
 
