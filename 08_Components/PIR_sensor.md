@@ -148,7 +148,7 @@ A typical HC-SR501 / HW-416A module contains several functional sections.
 
 HC-SR501 PIR Sensor: Features, Trigger Modes, and Uses
 
-<img width="30%" alt="image" src="https://github.com/user-attachments/assets/b3b294a8-4db4-4821-9f94-a5d51987c9e7" />
+<img width="50%" alt="image" src="https://github.com/user-attachments/assets/b3b294a8-4db4-4821-9f94-a5d51987c9e7" />
 
 
 [allelcoelec.com](https://www.allelcoelec.com/blog/HC-SR501-PIR-Sensor-Features%2CTrigger-Modes%2Cand-Uses.html)
@@ -170,7 +170,7 @@ HC-SR501 PIR Sensor: Features, Trigger Modes, and Uses
 
 φ16.8mm Round Infrared Fresnel Lens | Focal Length 19mm | 20M Sensing for PIR Probe Night Light - Shandong Yuying Optical Instrument Co., Ltd
 
-<img width="50%"  alt="image" src="https://github.com/user-attachments/assets/89a16864-0d9d-4fe6-82fc-736d40401b2e" />
+<img width="30%"  alt="image" src="https://github.com/user-attachments/assets/89a16864-0d9d-4fe6-82fc-736d40401b2e" />
 
 
 [yuyingfresnel.com](https://www.yuyingfresnel.com/InfraredSensingFresnelLens/Infrared-Fresnel-Lens-1719.html)
@@ -198,7 +198,7 @@ Removing or incorrectly positioning the lens can significantly reduce detection 
 
 motion_sensor_BISS0001
 
-<img width="50%" alt="image" src="https://github.com/user-attachments/assets/cb19805f-174a-4fbc-b42f-30f96bca072a" />
+<img width="80%" alt="image" src="https://github.com/user-attachments/assets/cb19805f-174a-4fbc-b42f-30f96bca072a" />
 
 [hatakekara.com](https://hatakekara.com/motion_sensor_biss0001/)
 
@@ -225,10 +225,7 @@ Different PIR modules are designed for different supply voltages, sizes, detecti
 
 | Sensor de Movimiento PIR en Modulo HC-SR501 con Lente Fresnel|AM312 Mini PIR Motion Sensor - Digital Output – Voltaat |RE200B-P Human Infrared Pyroelectric Sensor 200BP 2.2V - 15V Radial Sensor  |
 |-|-|-|
-|<img width="100%"  alt="image" src="https://github.com/user-attachments/assets/91f074bc-11b1-489d-8fa6-ee2470c1423e" />
-|<img width="100%" alt="image" src="https://github.com/user-attachments/assets/03f1e5ba-08bf-408b-a832-43660404b473" />
-|<img width="100%" alt="image" src="https://github.com/user-attachments/assets/df1cf0f3-fcae-4973-be3d-5c8ab12d2d67" />
-|
+|<img width="100%"  alt="image" src="https://github.com/user-attachments/assets/91f074bc-11b1-489d-8fa6-ee2470c1423e" />|<img width="100%" alt="image" src="https://github.com/user-attachments/assets/03f1e5ba-08bf-408b-a832-43660404b473" />|<img width="100%" alt="image" src="https://github.com/user-attachments/assets/df1cf0f3-fcae-4973-be3d-5c8ab12d2d67" />|
 
 
 ## 4.1 Module comparison
