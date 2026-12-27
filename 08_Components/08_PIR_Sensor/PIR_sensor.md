@@ -1,4 +1,4 @@
-# PIR Motion Sensor
+# PIR Motion Sensor HC-SR501
 
 This documentation covers the operating principles, internal construction, physics, module variations, electrical interfacing, adjustment procedures, PCB layout, and ESP32-S3 programming of Passive Infrared (PIR) motion sensors.
 
