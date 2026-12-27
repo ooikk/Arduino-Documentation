@@ -988,3 +988,8 @@ LED and relay driver circuits.
 Wi-Fi motion-event reporting.
 
 Engineering caution: Specifications vary between module manufacturers and revisions. Verify the actual board before finalizing electrical connections.
+
+---
+# Reference
+
+https://lastminuteengineers.com/pir-sensor-arduino-tutorial/
