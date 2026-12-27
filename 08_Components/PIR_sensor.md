@@ -30,6 +30,7 @@ AM312 Mini PIR Motion Sensor - Myduino
 
 
 Bewegungsmelder, PIR-Sensor - HC-SR501 – HSHL Mechatronik
+
 <img width="30%" alt="image" src="https://github.com/user-attachments/assets/f2d5d9c9-0992-4518-8b90-dce21f046246" />
 
 
