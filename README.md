@@ -62,6 +62,9 @@ https://support.arduino.cc/hc/en-us/articles/4415103213714-Find-sketches-librari
 **YD-ESP32-S3 Core Board**      
 https://github.com/vcc-gnd/YD-ESP32-S3
 
+https://mischianti.org/vcc-gnd-studio-yd-esp32-s3-devkitc-1-clone-high-resolution-pinout-and-specs/
+
+
 **Espressif Systems**    
 https://www.aliexpress.com/item/1005009523697481.html?
  
