@@ -1,4 +1,4 @@
-# PIR Motion Sensor – Technical Documentation and ESP32-S3 Practical Guide
+# PIR Motion Sensor
 
 This documentation covers the operating principles, internal construction, physics, module variations, electrical interfacing, adjustment procedures, PCB layout, and ESP32-S3 programming of Passive Infrared (PIR) motion sensors.
 
@@ -15,9 +15,13 @@ The guide also incorporates our earlier troubleshooting observations:
 
 # 1. Introduction to PIR sensors
 
-![How to Use HC-SR501 PIR motion sensor: Pinouts, Specs, and Examples | Cirkit Designer](https://images.openai.com/static-rsc-4/4bmZm7FuEnX4Q8nSwCGs4-HmD0vSefFHa5gkFKFD3iPw6ztVEe1nIoGLD_RpFkk6WTLNTsJX87dlTDf9pDhB-1DwEIiW4P063l7XW_zDzt63kLBRdm_V_0puG79ZUYkqE5AN6HjkENxOcAdrhHqz_Yj_fZ0RbbPQn5OaCt_ZxTo?purpose=inline)
+How to Use HC-SR501 PIR motion sensor: Pinouts, Specs, and Examples | Cirkit Designer
 
-![TruSens HC-SR501 PIR Motion Detector | Rapid Electronics](https://images.openai.com/static-rsc-4/zMoQl6o7N-gMOFf0kHo62nm2G3c_k1Xs9Kd6UfOEvEJXd4UED4e_7SFIwhWB0xp4sxjsGE38Hbl3K7kdasUY9mNFIDppdzrkE4u2lMOx--QFl-8jDsBA28tJT4iZVm8uFEtAnTftanadC2f7-C6l5l2lrqwA05ecFHaOjO_7z9k?purpose=inline)
+
+<img width="30%" alt="image" src="https://github.com/user-attachments/assets/8e66c64e-d793-42d2-aa59-78c24ec72cbd" /><img width="30%" alt="image" src="https://github.com/user-attachments/assets/64caaaec-9b42-430a-94d0-8a2713d91860" />
+
+
+TruSens HC-SR501 PIR Motion Detector | Rapid Electronics
 
 ![AM312 Mini PIR Motion Sensor - Myduino](https://images.openai.com/static-rsc-4/bPg35lWzLtNzpsSZCLt-yqAahezZpcN5ZmQwPUPhskI0O1nprEmeZsYz6Ob0ZqhtiRwaNqsrMhXmHKcN0jGnJBk5aMj8n3UDJId8eIZ8BdN03gQy0jh6wUZc1qmTjUtVTcio8vHamhc7Mm7ZaBr1nxY-vhQPIMFZH7Bwk2ET8KI?purpose=inline)
 
@@ -800,3 +804,150 @@ The exact electrical specifications of HW-416A should be verified against the ac
 9. A PIR sensor cannot reliably detect a stationary person.
 
 The most important engineering lesson from our experiment is that **correct power supply, sensor characteristics and signal interfacing must be established before debugging the microcontroller software.**
+
+---
+
+# PIR Motion Sensor – ESP32-S3 Technical Guide
+
+## 1. Operating principle
+
+PIR means Passive Infrared. It detects changes in infrared radiation emitted by warm objects. A pyroelectric element converts changes in temperature into electrical charge.
+
+$I_p = pA \frac{dT}{dt}$
+
+Wien's law explains the infrared wavelength:
+
+$\lambda_{\max} = \frac{2898}{T}$
+
+At 306K, peak wavelength is approximately 9.47 µm.
+
+## 2. Internal construction
+
+Fresnel lens: focuses infrared radiation and creates detection zones.
+
+Dual pyroelectric element: detects differential infrared changes.
+
+BISS0001: amplifies and processes the signal.
+
+Voltage regulator: provides internal regulated power.
+
+Two potentiometers: adjust sensitivity and delay.
+
+Jumper: selects single or repeat triggering.
+
+## 3. Types of PIR modules
+
+| Module | Typical supply |
+|---|---|
+| HC-SR501 | 4.5–20V |
+| HW-416A | Commonly 4.5–20V |
+| AM312 | 2.7–12V |
+| AS312 | Version-dependent |
+| Bare PIR element | Requires external circuit |
+
+## 4. Hardware interface
+
+HC-SR501 / HW-416A recommended connection:
+
+| Sensor | ESP32-S3 |
+|---|---|
+| VCC | External regulated 5V |
+| OUT | GPIO 15 |
+| GND | Common GND |
+
+Verify OUT is no higher than 3.3V before direct GPIO connection. Use a level-shifting circuit if necessary.
+
+Do not drive a relay or motor directly from the PIR output. Use a transistor or MOSFET driver.
+
+## 5. Tuning
+
+Sensitivity: controls detection range.
+
+Timer: controls output HIGH duration.
+
+Single trigger (L): subsequent movement does not restart the timer.
+
+Repeat trigger (H): subsequent movement restarts the timer.
+
+Allow approximately 60 seconds for stabilization before testing.
+
+## 6. PCB layout considerations
+
+Keep PIR input traces short.
+
+Keep switching circuits away from the sensing element.
+
+Use proper decoupling.
+
+Avoid heat sources and airflow near the sensor.
+
+Align the Fresnel lens with the sensing element.
+
+## 7. ESP32-S3 sample sketch
+
+```cpp
+const int PIR_PIN = 15;
+int lastState = LOW;
+
+void setup() {
+  Serial.begin(115200);
+  pinMode(PIR_PIN, INPUT);
+
+  Serial.println("PIR initializing...");
+  delay(60000);
+  Serial.println("PIR ready.");
+}
+
+void loop() {
+  int state = digitalRead(PIR_PIN);
+
+  if (state == HIGH && lastState == LOW) {
+    Serial.println("Motion detected!");
+  }
+
+  if (state == LOW && lastState == HIGH) {
+    Serial.println("Motion stopped.");
+  }
+
+  lastState = state;
+  delay(50);
+}
+```
+
+## 8. Practical troubleshooting
+
+Always HIGH: check supply, wiring and initialization.
+
+Always LOW: check supply, sensor element and sensitivity.
+
+Random triggering: check airflow, heat sources and interference.
+
+Incorrect ESP32 readings: measure OUT and check common ground.
+
+## 9. Practical power supply finding
+
+In our HW-416A experiment, 3.3V supply caused abnormal operation. A proper 5V supply restored detection.
+
+The ESP32-S3 5V header also measured 2.4V without load. This is abnormal and requires separate power-path investigation.
+
+## 10. Applications
+
+Automatic lighting, security alarms, smart homes, occupancy-related automation and IoT motion monitoring.
+
+## 11. Learning exercises
+
+Digital GPIO input.
+
+Single versus repeat triggering.
+
+Sensitivity adjustment.
+
+Timer adjustment.
+
+Voltage and current measurement.
+
+LED and relay driver circuits.
+
+Wi-Fi motion-event reporting.
+
+Engineering caution: Specifications vary between module manufacturers and revisions. Verify the actual board before finalizing electrical connections.
