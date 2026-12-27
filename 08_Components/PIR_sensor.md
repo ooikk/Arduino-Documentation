@@ -294,7 +294,7 @@ For current consumption, consult the specific module datasheet or measure the ac
 
 ## 5.2 Application circuit
 
-<img width="30%" alt="image" src="https://github.com/user-attachments/assets/6fed3cff-bc27-428b-816f-46e742a29049" />
+<img width="60%" alt="image" src="https://github.com/user-attachments/assets/6fed3cff-bc27-428b-816f-46e742a29049" />
 
 
 [newbiely.com](https://newbiely.com/tutorials/esp32-micropython/esp32-micropython-motion-sensor)
@@ -364,13 +364,17 @@ For a relay coil, add a flyback diode across the coil.
 
 # 6. Tuning and calibration
 
-<img width="30%" alt="image" src="https://github.com/user-attachments/assets/41021997-6444-4f74-bb93-4c54983f8583" />
+
+
+<img width="50%" alt="image" src="https://github.com/user-attachments/assets/41021997-6444-4f74-bb93-4c54983f8583" />
+
+[esp32.implrust.com](https://esp32.implrust.com/pir-sensor/settings.html)
 
 <img width="60%"  alt="image" src="https://github.com/user-attachments/assets/b2c44a71-3e4e-44ec-bf87-997943e9a463" />
 
 [Interfacing HC-SR501 PIR Motion Sensor with Arduino - Electronics 360](https://www.electronics360.org/interfacing-hc-sr501-pir-motion-sensor-with-arduino/)
 
-[esp32.implrust.com](https://esp32.implrust.com/pir-sensor/settings.html)
+
 
 The HC-SR501 typically provides two potentiometers and one trigger-mode jumper.
 
